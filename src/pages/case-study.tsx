@@ -424,6 +424,7 @@ export function CaseStudyPage() {
                 const skills = t('case_study.skills.items', { returnObjects: true }) as { name: string; input: string; outputs: string[] }[]
                 const meta = [
                   { color: "text-violet-600 dark:text-violet-400", bgColor: "bg-violet-500/10", borderColor: "border-violet-500/30" },
+                  { color: "text-blue-700 dark:text-blue-400", bgColor: "bg-blue-500/10", borderColor: "border-blue-500/30" },
                   { color: "text-teal-700 dark:text-teal-400", bgColor: "bg-teal-500/10", borderColor: "border-teal-500/30" },
                   { color: "text-amber-700 dark:text-amber-400", bgColor: "bg-amber-500/10", borderColor: "border-amber-500/30" },
                 ]
@@ -458,6 +459,24 @@ export function CaseStudyPage() {
                   </Card>
                 ))
               })()}
+            </div>
+          </div>
+
+          {/* Harness */}
+          <div>
+            <h3 className={cn(h3, "mb-3")}>{t('case_study.harness.title')}</h3>
+            <p className="text-muted-foreground mb-8 max-w-[700px]">{t('case_study.harness.desc')}</p>
+
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4 max-w-[900px]">
+              {(t('case_study.harness.items', { returnObjects: true }) as { title: string; badge: string; desc: string }[]).map((item) => (
+                <Card key={item.title} className="border-border/60">
+                  <CardContent className="p-5 space-y-2">
+                    <Badge variant="outline" className="font-mono text-xs">{item.badge}</Badge>
+                    <h4 className="font-semibold text-base">{item.title}</h4>
+                    <p className="text-sm text-muted-foreground leading-relaxed">{item.desc}</p>
+                  </CardContent>
+                </Card>
+              ))}
             </div>
           </div>
 

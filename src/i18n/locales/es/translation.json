@@ -157,7 +157,7 @@
         },
         {
           "title": "Prototipo en código",
-          "text": "El diseño se construye directamente en React o React Native con Claude Code, usando los componentes del design system y datos ficticios.",
+          "text": "Se construye fase por fase en React o React Native con Claude Code, bajo un harness que valida i18n, reglas de arquitectura y guarda checkpoints en cada sesión.",
           "ai": true
         },
         {
@@ -254,8 +254,8 @@
           "after": "Requisitos con ID, casos de prueba y tests automatizados para QA, vinculados a Jira"
         },
         {
-          "before": "Documentación manual que se desactualiza al primer cambio",
-          "after": "Un chequeo automático avisa si un requisito queda sin caso de prueba, si hay links rotos o IDs repetidos"
+          "before": "Documentación manual y reglas de código que se olvidan o desactualizan",
+          "after": "Un harness con hooks y scripts valida i18n, arquitectura, links y cobertura de requisitos en automático"
         }
       ]
     },
@@ -312,7 +312,7 @@
     },
     "technical": {
       "title": "Detalle técnico",
-      "hint": "Arquitectura, documentación de cada discovery, los 3 agentes de IA, un perfil de usuario sintético y el stack.",
+      "hint": "Arquitectura, documentación de cada discovery, los 4 agentes de IA, el harness de verificación, un perfil de usuario sintético y el stack.",
       "persona_title": "El perfil de un usuario sintético"
     },
     "architecture": {
@@ -389,8 +389,8 @@
       "spec": "Las discoveries siguen Spec-Driven Development: dos familias de documentos que nunca se mezclan, la narrativa (el porqué) y la norma (qué debe cumplir el producto). En cada entrega, un script verifica que ningún requisito quede sin caso de prueba y que no haya links rotos ni IDs repetidos."
     },
     "skills": {
-      "title": "Los 3 agentes de IA",
-      "desc": "Tres skills de Claude Code automatizan las partes repetitivas del ciclo, desde la primera reunión hasta la entrega a desarrollo.",
+      "title": "Los 4 agentes de IA",
+      "desc": "Cuatro skills de Claude Code automatizan el ciclo completo, desde la primera reunión y la construcción por fases hasta la entrega a desarrollo.",
       "inputLabel": "Input",
       "outputLabel": "Output automático",
       "items": [
@@ -403,6 +403,15 @@
             "Bitácora de decisiones arrancada",
             "Plan de trabajo por fases",
             "Material crudo guardado sin editar"
+          ]
+        },
+        {
+          "name": "discovery-phase",
+          "input": "ESTADO.md + DECISIONES.md + skill del paquete (con references bajo demanda)",
+          "outputs": [
+            "Una fase recorrible implementada con mocks, i18n y test IDs",
+            "Loop de auto-corrección con verify:discovery y hook post-edición",
+            "Checkpoint actualizado en ESTADO.md y bitácora de decisiones"
           ]
         },
         {
@@ -423,6 +432,27 @@
             "CASOS-DE-PRUEBA.md — Cobertura completa",
             "Test IDs de producción + tests automatizados para QA (Jira)"
           ]
+        }
+      ]
+    },
+    "harness": {
+      "title": "Harness de verificación",
+      "desc": "Para que los agentes mantengan calidad en sesiones largas sin depender de memoria ni revisión manual, las reglas críticas del repo se convirtieron en controles deterministas.",
+      "items": [
+        {
+          "badge": "Progressive disclosure",
+          "title": "Skills livianas bajo demanda",
+          "desc": "Las 4 skills de paquete se dividieron en un índice corto (~45 líneas) y archivos de referencia por tema, evitando saturar el contexto del modelo."
+        },
+        {
+          "badge": "verify:discovery",
+          "title": "Gate unificado de arquitectura",
+          "desc": "Un comando verifica paridad de claves i18n (es/en), ausencia de APIs reales, aislamiento entre paquetes, reglas de UI y contratos de handoff y sintéticos."
+        },
+        {
+          "badge": "PostToolUse hook",
+          "title": "Feedback automático al editar",
+          "desc": "Cada edición en una discovery o archivo de traducción dispara un chequeo rápido y devuelve errores concretos al agente para que se corrija en el acto."
         }
       ]
     },

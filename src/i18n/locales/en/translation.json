@@ -157,7 +157,7 @@
         },
         {
           "title": "Code prototype",
-          "text": "The design is built directly in React or React Native with Claude Code, using the design system components and fictional data.",
+          "text": "Built phase by phase in React or React Native with Claude Code, inside a harness that checks i18n, architecture rules and saves a checkpoint each session.",
           "ai": true
         },
         {
@@ -254,8 +254,8 @@
           "after": "ID-tagged requirements, test cases and automated QA tests, linked to Jira"
         },
         {
-          "before": "Manual documentation that goes stale with the first change",
-          "after": "An automated check flags requirements without test cases, broken links or duplicate IDs"
+          "before": "Manual documentation and code rules that get skipped or go stale",
+          "after": "A harness with hooks and scripts checks i18n, architecture rules, links and requirement coverage automatically"
         }
       ]
     },
@@ -312,7 +312,7 @@
     },
     "technical": {
       "title": "Technical detail",
-      "hint": "Architecture, each discovery's documentation, the 3 AI agents, a synthetic user profile and the stack.",
+      "hint": "Architecture, each discovery's documentation, the 4 AI agents, the verification harness, a synthetic user profile and the stack.",
       "persona_title": "A synthetic user profile"
     },
     "architecture": {
@@ -389,8 +389,8 @@
       "spec": "Discoveries follow Spec-Driven Development: two document families that never mix, the narrative (the why) and the norm (what the product must meet). On every handoff, a script checks that no requirement lacks a test case and that there are no broken links or duplicate IDs."
     },
     "skills": {
-      "title": "The 3 AI agents",
-      "desc": "Three Claude Code skills automate the repetitive parts of the cycle, from the first meeting to engineering handoff.",
+      "title": "The 4 AI agents",
+      "desc": "Four Claude Code skills automate the full cycle, from the first meeting and phased build to engineering handoff.",
       "inputLabel": "Input",
       "outputLabel": "Automated Output",
       "items": [
@@ -403,6 +403,15 @@
             "Decisions log started",
             "Phased work plan",
             "Raw material saved unedited"
+          ]
+        },
+        {
+          "name": "discovery-phase",
+          "input": "STATUS.md + DECISIONS.md + package skill (with on-demand references)",
+          "outputs": [
+            "One navigable phase built with mocks, i18n and test IDs",
+            "Self-correction loop with verify:discovery and post-edit hook",
+            "Updated checkpoint in STATUS.md and decisions log"
           ]
         },
         {
@@ -423,6 +432,27 @@
             "TEST-CASES.md — Full coverage",
             "Production test IDs + automated QA tests (Jira)"
           ]
+        }
+      ]
+    },
+    "harness": {
+      "title": "Verification harness",
+      "desc": "To keep agents consistent across long sessions without relying on memory or manual review, key repo rules were turned into deterministic checks.",
+      "items": [
+        {
+          "badge": "Progressive disclosure",
+          "title": "Lightweight skills on demand",
+          "desc": "The 4 package skills were split into a short index (~45 lines) and topic-based reference files so the model context stays focused."
+        },
+        {
+          "badge": "verify:discovery",
+          "title": "Unified architecture gate",
+          "desc": "One command checks i18n key parity (es/en), no real API calls, package isolation, UI rules, and handoff and synthetic-user contracts."
+        },
+        {
+          "badge": "PostToolUse hook",
+          "title": "Automatic feedback on edit",
+          "desc": "Every edit in a discovery or locale file runs a fast check and sends concrete errors back to the agent so it fixes them right away."
         }
       ]
     },
