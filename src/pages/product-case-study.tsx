@@ -8,6 +8,7 @@ import { GradientDivider, GlowOrb } from "@/components/decorative-elements"
 import { CaseSummary, type CaseSummaryContent } from "@/components/case-summary"
 import { CaseVideo } from "@/components/case-video"
 import { AnnotatedImage, BeforeFlowSketch, PivotSketch, type BeforeFlowContent, type Marker, type PivotSketchContent } from "@/components/case-visuals"
+import { DesignSystemArchitectureDiagram, DesignSystemGovernanceArtifacts, DesignSystemTokenSandbox } from "@/components/design-system-showcase"
 import { ArrowLeft, ArrowRight, Check, Lightbulb, Undo2 } from "lucide-react"
 import { useTranslation } from "react-i18next"
 import { useDocumentTitle } from "@/lib/use-document-title"
@@ -162,8 +163,8 @@ export function ProductCaseStudyPage({ caseKey }: { caseKey: ProductCaseKey }) {
       </m.section>
 
       {/* ═══════════════ KEY INSIGHT ═══════════════ */}
-      <m.section className="mb-20 max-w-[800px]" {...inView}>
-        <m.div variants={fadeIn}>
+      <m.section className={cn("mb-20", caseKey === "design_system" ? "max-w-[1000px]" : "max-w-[800px]")} {...inView}>
+        <m.div variants={fadeIn} className="max-w-[800px]">
           <Card className="border-primary/40 bg-primary/5">
             <CardContent className="p-6 md:p-8 flex gap-4">
               <div className="h-10 w-10 rounded-lg bg-primary/10 flex items-center justify-center shrink-0">
@@ -176,6 +177,11 @@ export function ProductCaseStudyPage({ caseKey }: { caseKey: ProductCaseKey }) {
             </CardContent>
           </Card>
         </m.div>
+        {caseKey === "design_system" && (
+          <m.div variants={fadeIn}>
+            <DesignSystemArchitectureDiagram />
+          </m.div>
+        )}
       </m.section>
 
       {/* ═══════════════ CODE BEFORE / AFTER ═══════════════ */}
@@ -200,6 +206,11 @@ export function ProductCaseStudyPage({ caseKey }: { caseKey: ProductCaseKey }) {
             ))}
           </m.div>
           <m.p variants={fadeIn} className="text-muted-foreground mt-6 max-w-[800px] leading-relaxed">{c.snippet.note}</m.p>
+          {caseKey === "design_system" && (
+            <m.div variants={fadeIn}>
+              <DesignSystemTokenSandbox />
+            </m.div>
+          )}
         </m.section>
       )}
 
@@ -277,6 +288,11 @@ export function ProductCaseStudyPage({ caseKey }: { caseKey: ProductCaseKey }) {
             ))
           })()}
         </m.div>
+        {caseKey === "design_system" && (
+          <m.div variants={fadeIn}>
+            <DesignSystemGovernanceArtifacts />
+          </m.div>
+        )}
       </m.section>
 
       {/* ═══════════════ PIVOTS ═══════════════ */}
