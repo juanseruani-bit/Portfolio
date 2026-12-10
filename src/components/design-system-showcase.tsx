@@ -96,6 +96,7 @@ function getSandboxPalette(mode: SandboxMode, brand: BrandKey): SandboxPalette {
 }
 
 export const REFERENCE_REPO_URL = "https://github.com/juanseruani-bit/multiplatform-design-system"
+export const LIVE_CATALOG_URL = "https://multiplatform-design-system.vercel.app"
 
 /* ─── 1. Architecture Diagram (Before vs After) ─── */
 export function DesignSystemArchitectureDiagram() {
@@ -383,22 +384,33 @@ export function DesignSystemTokenSandbox() {
           </div>
         </div>
 
-        {/* Footer link to public reference repo */}
+        {/* Footer links to live catalog & public reference repo */}
         <div className="px-5 py-3.5 border-t border-border bg-muted flex flex-wrap items-center justify-between gap-3">
           <p className="text-xs text-muted-foreground">
             {isEs
               ? "Implementación pública de referencia (libre de NDA): monorepo con @ds/tokens, @ds/web (MUI 7), @ds/mobile (React Native), catálogo vivo y ADRs."
               : "Public reference implementation (NDA-free): monorepo with @ds/tokens, @ds/web (MUI 7), @ds/mobile (React Native), live catalog and ADRs."}
           </p>
-          <a
-            href={REFERENCE_REPO_URL}
-            target="_blank"
-            rel="noreferrer"
-            className={cn(buttonVariants({ size: "sm", variant: "outline" }), "shrink-0")}
-          >
-            {isEs ? "Ver repositorio en GitHub" : "View reference repo on GitHub"}
-            <ExternalLink className="ml-1.5 h-3.5 w-3.5" aria-hidden="true" />
-          </a>
+          <div className="flex flex-wrap items-center gap-2 shrink-0">
+            <a
+              href={LIVE_CATALOG_URL}
+              target="_blank"
+              rel="noreferrer"
+              className={cn(buttonVariants({ size: "sm", variant: "default" }), "shrink-0")}
+            >
+              {isEs ? "Explorar catálogo en vivo" : "Open live catalog"}
+              <ExternalLink className="ml-1.5 h-3.5 w-3.5" aria-hidden="true" />
+            </a>
+            <a
+              href={REFERENCE_REPO_URL}
+              target="_blank"
+              rel="noreferrer"
+              className={cn(buttonVariants({ size: "sm", variant: "outline" }), "shrink-0")}
+            >
+              {isEs ? "Ver repositorio en GitHub" : "View repo on GitHub"}
+              <ExternalLink className="ml-1.5 h-3.5 w-3.5" aria-hidden="true" />
+            </a>
+          </div>
         </div>
       </Card>
     </div>
