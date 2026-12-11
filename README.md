@@ -2,7 +2,7 @@
 
 Personal portfolio and case studies of Juan Sebastián Ruani, Product Designer.
 
-**Live:** https://portfolio-plum-delta-el2gvdcqib.vercel.app/
+**Live:** https://juan-ruani.vercel.app/
 
 ## Stack
 

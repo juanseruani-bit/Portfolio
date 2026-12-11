@@ -3,7 +3,7 @@ import path from "path"
 import { defineConfig, loadEnv, type Plugin } from 'vite'
 import react from '@vitejs/plugin-react'
 
-const SITE_URL = "https://portfolio-plum-delta-el2gvdcqib.vercel.app"
+const SITE_URL = "https://juan-ruani.vercel.app"
 const SITE_NAME = "Juan Sebastián Ruani"
 
 // Case pages that get their own HTML file with link-preview tags, so a shared
