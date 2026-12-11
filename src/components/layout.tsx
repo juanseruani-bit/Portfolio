@@ -9,6 +9,7 @@ import { Sheet, SheetContent, SheetTrigger, SheetTitle, SheetDescription } from 
 import { useEffect, useRef, useState } from "react"
 import { buttonVariants } from "./ui/button"
 import { CONTACT_EMAIL, LINKEDIN_URL } from "./contact-section"
+import { RoleFitDrawer } from "./role-fit-drawer"
 
 // Home sections reachable from any page; useRouteFocus scrolls to each one and focuses its heading
 const sectionLinks = [
@@ -169,7 +170,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
 
       <main id="contenido" tabIndex={-1} className="flex-1 flex flex-col scroll-mt-16 focus:outline-none">{children}</main>
 
-      <footer className="border-t border-border/50 py-6 md:py-0">
+      <footer className="border-t border-border/50 pt-6 pb-20 md:pt-0 md:pb-16">
         <div className="container mx-auto flex flex-col items-center justify-between gap-4 md:h-16 md:flex-row px-4 md:px-8">
           <p className="text-balance text-center text-sm leading-loose text-muted-foreground md:text-left">
             {t('layout.footer.credit')}
@@ -186,6 +187,8 @@ export function Layout({ children }: { children: React.ReactNode }) {
           </nav>
         </div>
       </footer>
+
+      <RoleFitDrawer />
     </div>
   )
 }

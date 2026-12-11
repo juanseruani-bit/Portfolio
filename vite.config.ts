@@ -1,6 +1,6 @@
 import fs from "node:fs"
 import path from "path"
-import { defineConfig, type Plugin } from 'vite'
+import { defineConfig, loadEnv, type Plugin } from 'vite'
 import react from '@vitejs/plugin-react'
 
 const SITE_URL = "https://portfolio-plum-delta-el2gvdcqib.vercel.app"
@@ -70,9 +70,62 @@ function caseMetaPages(): Plugin {
   }
 }
 
+/** Runs Vercel Functions under /api/* inside `vite dev` using .env.local (never bundled to client). */
+function localApiPlugin(): Plugin {
+  return {
+    name: "local-api-dev",
+    apply: "serve",
+    configureServer(server) {
+      server.middlewares.use(async (req, res, next) => {
+        if (req.url?.split("?")[0] !== "/api/role-fit" || req.method !== "POST") {
+          next()
+          return
+        }
+
+        try {
+          const env = loadEnv("development", server.config.root, "")
+          if (env.GEMINI_API_KEY) process.env.GEMINI_API_KEY = env.GEMINI_API_KEY
+          if (env.GEMINI_MODEL) process.env.GEMINI_MODEL = env.GEMINI_MODEL
+
+          const chunks: Buffer[] = []
+          for await (const chunk of req) {
+            chunks.push(typeof chunk === "string" ? Buffer.from(chunk) : chunk)
+          }
+
+          const headers = new Headers()
+          for (const [key, value] of Object.entries(req.headers)) {
+            if (typeof value === "string") headers.set(key, value)
+            else if (Array.isArray(value)) headers.set(key, value.join(", "))
+          }
+
+          const webRequest = new Request("http://localhost/api/role-fit", {
+            method: "POST",
+            headers,
+            body: Buffer.concat(chunks),
+          })
+
+          const mod = (await server.ssrLoadModule("/api/role-fit.ts")) as {
+            POST: (request: Request) => Promise<Response>
+          }
+          const webResponse = await mod.POST(webRequest)
+
+          res.statusCode = webResponse.status
+          webResponse.headers.forEach((value, key) => res.setHeader(key, value))
+          res.end(await webResponse.text())
+        } catch (err) {
+          console.error("[local-api-dev]", err)
+          res.statusCode = 500
+          res.setHeader("Content-Type", "application/json; charset=utf-8")
+          res.end(JSON.stringify({ error: "UPSTREAM_ERROR" }))
+        }
+      })
+    },
+  }
+}
+
 // https://vite.dev/config/
 export default defineConfig({
-  plugins: [react(), caseMetaPages()],
+  plugins: [react(), localApiPlugin(), caseMetaPages()],
   resolve: {
     alias: {
       "@": path.resolve(__dirname, "./src"),

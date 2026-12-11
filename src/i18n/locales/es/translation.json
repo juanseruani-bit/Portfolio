@@ -7,6 +7,7 @@
       "title_highlight_b": "IA.",
       "subtitle": "Más de 5 años diseñando productos B2B y HealthTech en HMM, Avature y DinoCloud, con formación en Administración de Empresas para alinear usuarios y negocio.",
       "contact_button": "Contactar",
+      "fit_button": "¿Encajo con tu rol?",
       "photo_alt": "Foto de Juan Sebastián Ruani",
       "location": "Product Designer · Córdoba, Argentina",
       "visual_caption": "Prototipo en código de una bandeja de alertas y el reporte del usuario sintético con IA que la recorrió.",
@@ -1148,6 +1149,59 @@
     "problem": "Problema",
     "solution": "Solución",
     "impact": "Impacto"
+  },
+  "role_fit": {
+    "eyebrow": "Evaluador de compatibilidad · IA",
+    "title": "Evaluación de compatibilidad",
+    "subtitle": "Seleccionar un perfil de referencia para una lectura inmediata, o ingresar una descripción de puesto para analizarla con IA según la información pública de este portfolio.",
+    "presets_label": "Lectura rápida por perfil",
+    "presets": {
+      "product_designer": "Product Designer B2B",
+      "ux_engineer": "UX Engineer",
+      "design_systems": "Design Systems",
+      "ai_product": "Producto con IA"
+    },
+    "or_divider": "o ingresar una descripción de puesto",
+    "input_label": "Descripción del puesto o desafío",
+    "input_placeholder": "Ingresar la descripción del puesto o detallar brevemente el rol, el seniority y el tipo de producto...",
+    "upload_button": "Adjuntar PDF, MD o TXT",
+    "upload_reading": "Leyendo archivo...",
+    "upload_loaded": "Texto cargado desde {{name}}",
+    "upload_truncated": "Se tomaron los primeros 7.000 caracteres.",
+    "upload_truncated_pages": "Se leyeron las primeras {{pages}} páginas (máximo 7.000 caracteres).",
+    "privacy_note": "Basado únicamente en información pública del portfolio. Los archivos se procesan de forma local en el navegador.",
+    "submit": "Analizar compatibilidad",
+    "analyzing": "Analizando...",
+    "evaluated": "Evaluado",
+    "clear_input_label": "Limpiar descripción del puesto",
+    "source_preset": "Lectura rápida",
+    "source_ai": "Análisis con Gemini",
+    "verdict": {
+      "high": "Compatibilidad alta",
+      "partial": "Compatibilidad parcial",
+      "low": "Compatibilidad baja"
+    },
+    "sections": {
+      "strengths": "Puntos de mayor alineación",
+      "cases": "Casos recomendados para revisar",
+      "gaps": "Aspectos a considerar"
+    },
+    "cta_email": "Escribir un email",
+    "reset": "Limpiar",
+    "errors": {
+      "too_short": "Ingresar al menos 20 caracteres sobre la posición.",
+      "file_type": "Formato no soportado. Adjuntar un archivo .pdf, .md o .txt.",
+      "file_too_large_pdf": "El archivo PDF supera el límite permitido de 2 MB.",
+      "file_too_large_text": "El archivo supera el límite permitido de 100 KB.",
+      "file_invalid_pdf": "El archivo no corresponde a un PDF válido.",
+      "file_empty_pdf": "No se encontró texto seleccionable en el PDF (puede tratarse de una imagen escaneada). Ingresar la descripción de forma manual.",
+      "file_empty": "El archivo no contiene suficiente texto sobre el puesto.",
+      "file_read_error": "No se pudo leer el archivo. Ingresar el texto de forma manual.",
+      "rate_limited": "Se alcanzó el límite temporal de consultas. Consultar las lecturas rápidas disponibles o intentar nuevamente en unos minutos.",
+      "quota_exceeded": "El análisis con IA alcanzó su cuota gratuita momentánea. Consultar las lecturas rápidas disponibles o contactar por email.",
+      "unavailable": "El análisis con IA en vivo no está activo en este entorno. Consultar las lecturas rápidas disponibles.",
+      "generic": "No se pudo completar el análisis en este momento. Intentar nuevamente o consultar las lecturas rápidas disponibles."
+    }
   },
   "a11y": {
     "skip": "Saltar al contenido",

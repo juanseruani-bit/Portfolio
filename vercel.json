@@ -5,7 +5,7 @@
     { "source": "/proyectos/optimizador-rutas", "destination": "/proyectos/optimizador-rutas.html" },
     { "source": "/proyectos/design-system", "destination": "/proyectos/design-system.html" },
     {
-      "source": "/(.*)",
+      "source": "/((?!api/).*)",
       "destination": "/index.html"
     }
   ]

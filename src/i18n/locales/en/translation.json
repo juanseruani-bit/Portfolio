@@ -7,6 +7,7 @@
       "title_highlight_b": "AI.",
       "subtitle": "5+ years designing B2B and HealthTech products at HMM, Avature and DinoCloud, with a Business Administration background to align users and business.",
       "contact_button": "Get in touch",
+      "fit_button": "Check role fit",
       "photo_alt": "Photo of Juan Sebastián Ruani",
       "location": "Product Designer · Córdoba, Argentina",
       "visual_caption": "A code prototype of an alerts inbox, and the report from the AI synthetic user who walked through it.",
@@ -1148,6 +1149,59 @@
     "problem": "Problem",
     "solution": "Solution",
     "impact": "Impact"
+  },
+  "role_fit": {
+    "eyebrow": "Role fit assessment · AI",
+    "title": "Role fit assessment",
+    "subtitle": "Select a reference role for an instant overview, or enter a job description to analyze it with AI based on the public information in this portfolio.",
+    "presets_label": "Quick read by role",
+    "presets": {
+      "product_designer": "B2B Product Designer",
+      "ux_engineer": "UX Engineer",
+      "design_systems": "Design Systems",
+      "ai_product": "AI Product"
+    },
+    "or_divider": "or enter a job description",
+    "input_label": "Job description or team needs",
+    "input_placeholder": "Enter the job description or briefly outline the role, seniority, and product type...",
+    "upload_button": "Attach PDF, MD or TXT",
+    "upload_reading": "Reading file...",
+    "upload_loaded": "Text loaded from {{name}}",
+    "upload_truncated": "Using the first 7,000 characters.",
+    "upload_truncated_pages": "Read the first {{pages}} pages (up to 7,000 characters).",
+    "privacy_note": "Based only on public portfolio information. Files are processed locally in your browser.",
+    "submit": "Analyze fit",
+    "analyzing": "Analyzing...",
+    "evaluated": "Evaluated",
+    "clear_input_label": "Clear job description",
+    "source_preset": "Quick read",
+    "source_ai": "Gemini analysis",
+    "verdict": {
+      "high": "High fit",
+      "partial": "Partial fit",
+      "low": "Low fit"
+    },
+    "sections": {
+      "strengths": "Key areas of alignment",
+      "cases": "Recommended cases to review",
+      "gaps": "Points to consider"
+    },
+    "cta_email": "Send an email",
+    "reset": "Clear",
+    "errors": {
+      "too_short": "Please enter at least 20 characters about the role.",
+      "file_type": "Unsupported format. Please attach a .pdf, .md, or .txt file.",
+      "file_too_large_pdf": "The PDF exceeds the 2 MB limit.",
+      "file_too_large_text": "The file exceeds the 100 KB limit.",
+      "file_invalid_pdf": "This file is not a valid PDF.",
+      "file_empty_pdf": "No selectable text was found in this PDF (it may be a scanned image). Please enter the description manually.",
+      "file_empty": "The file does not contain enough text about the role.",
+      "file_read_error": "Could not read this file. Please enter the text manually.",
+      "rate_limited": "Temporary query limit reached. Review the quick reads above or try again in a few minutes.",
+      "quota_exceeded": "The free AI quota is temporarily full. Review the quick reads above or reach out by email.",
+      "unavailable": "Live AI analysis is not enabled in this environment. Review the quick reads above.",
+      "generic": "Could not complete the analysis right now. Please try again or review the quick reads above."
+    }
   },
   "a11y": {
     "skip": "Skip to content",
