@@ -10,6 +10,7 @@
       "fit_button": "Check role fit",
       "photo_alt": "Photo of Juan Sebastián Ruani",
       "location": "Product Designer · Córdoba, Argentina",
+      "visual_bar": "discovery-hub / alerts",
       "visual_caption": "A code prototype of an alerts inbox, and the report from the AI synthetic user who walked through it.",
       "visual_cta": "See the case"
     },
@@ -37,12 +38,19 @@
         "button": "View Case Study",
         "outcome": "In production · +32% medical visits · 4–5 h/day of scheduling saved"
       },
+      "clinical_ai": {
+        "title": "Reviewable Clinical AI Record",
+        "badge": "Product / AI · Mobile",
+        "description": "Mobile redesign of home-visit clinical records with an ambient scribe and pre-visit summary where AI suggests, cites its source, and the clinician decides what gets signed.",
+        "button": "View Case Study",
+        "outcome": "Prototype validated with clinicians · improvement over the production app"
+      },
       "design_system": {
         "title": "Cross-platform design system",
         "badge": "Design System",
         "description": "Two shared libraries, web and mobile, for 8 product frontends. Design decisions live in code, through PRs, ADRs and versioned releases.",
         "button": "View Case Study",
-        "outcome": "Used by 8 frontends · 3 mobile libraries merged into 1"
+        "outcome": "Used by 8 frontends · 3 mobile libraries merged into 1 · live public catalog"
       }
     },
     "about": {
@@ -116,7 +124,7 @@
     "badges": [
       "DesignOps",
       "AI + Design",
-      "2025"
+      "2025–2026"
     ],
     "title": "Discovery & Prototyping Hub",
     "subtitle": "From Figma to live code: a prototyping platform bridging design, AI, and development to validate experiences before writing production code.",
@@ -168,7 +176,7 @@
         },
         {
           "title": "Review with people",
-          "text": "Product, the team and real users review every working prototype. Every change goes into the decision log.",
+          "text": "Product, operations and real users test every working prototype. Their feedback decides what gets adjusted or cut, and every change goes into the decision log.",
           "ai": false
         },
         {
@@ -262,7 +270,7 @@
     },
     "outcomes": {
       "title": "What came out of the Hub",
-      "desc": "Two of the case studies in this portfolio were prototyped, validated and handed off with the Hub, and are now in production. Their components come from the design system.",
+      "desc": "Three of the case studies in this portfolio were prototyped and validated with the Hub (two now in production and one validated with physicians and nurses). Their components come from the design system.",
       "built_label": "Prototyped with the Hub",
       "base_label": "The Hub's components",
       "metrics_title": "By the numbers",
@@ -475,6 +483,7 @@
       "status_label": "Status:",
       "built_with_label": "Built with the Discovery Hub",
       "built_with_text": "Prototyped, validated and handed off to engineering with the discovery system I designed. See how it works.",
+      "next_case_label": "Next case study",
       "cta_text": "Interested in learning more about this project?",
       "cta_contact": "Let's talk",
       "cta_more": "View more projects",
@@ -690,9 +699,11 @@
       },
       "results": {
         "title": "Validation and outcome",
-        "desc": "The prototype was validated against seeded data, with a synthetic user and with the team, before reaching engineering.",
+        "desc": "The prototype was validated in test sessions with real users on both sides of the loop — customer admins and the internal operations team — plus seeded data and an auditor synthetic user.",
         "items": [
           "It's now in production: the platform can launch AI agents with their spend measured and a per-organization cut-off available.",
+          "Test sessions with admin users from health insurers and medical providers to make sure the numbers were clear and they knew how to control token spend across features and users.",
+          "Validation sessions with the internal operations team managing those clients, covering token tracking, enabling new limits and monthly billing.",
           "A full re-run of the validation guide found 4 bugs, fixed the same day. The main one: the per-user limit used the analysis period instead of the billing cycle, showing users as blocked when they weren't.",
           "A synthetic user with an auditor profile walked the discovery: dense numbers read clearly, and one medium-severity finding surfaced (KPI cards were clickable but didn't look it)."
         ]
@@ -899,7 +910,7 @@
       },
       "pivots": {
         "title": "Course corrections",
-        "desc": "What we changed after reviewing the prototype with product and with coordinators.",
+        "desc": "In validation sessions with the admins who schedule visits between patients and clinicians, we reviewed how the algorithm behaved, its suggestions, and whether the screen gave clear support for human decisions whenever changes were needed. These were the main adjustments:",
         "items": [
           {
             "before": "Pin appointments, then press \"Re-optimize with my pins\" in a separate bar",
@@ -974,18 +985,287 @@
         "impact": "+32% medical visits in the 3 months after launch, 4–5 h saved per day and fewer delays."
       }
     },
+    "clinical_ai": {
+      "badges": [
+        "Product",
+        "AI",
+        "Mobile · HealthTech",
+        "2026"
+      ],
+      "title": "Reviewable Clinical AI Record",
+      "subtitle": "How to redesign home-visit medical documentation with AI without falling into automation bias: a draft is never a record until the clinician approves it field by field.",
+      "role_val": "Product Designer, with a Business Analyst",
+      "company_val": "HealthTech (NDA)",
+      "duration_val": "Jul – Aug 2026",
+      "status_val": "Validated prototype · improvement over production",
+      "summary": {
+        "problem": "The production mobile app forced clinicians to enter each value in separate modals and rebuild history visit by visit; adding AI without trust controls risked creating more editing work than it saved.",
+        "solution": "Mobile redesign of clinical records by role and specialty, with a pre-visit AI summary, an ambient scribe reviewed field by field (with source quotes), and deterministic prescription checks outside the draft.",
+        "impact": "Working prototype validated with physicians and nurses (including cuts from direct feedback) plus Iteration 2 focused on calibrated trust, home-care failure states and metadata provenance."
+      },
+      "cover": {
+        "src": "/images/cases/ia-clinica-review.webp",
+        "alt": "SOAP visit screen and AI draft review panel: spoken fields checked by default, inferred fields unchecked with source quotes, and a notice that prescriptions stay outside the AI draft",
+        "width": 2400,
+        "height": 1500,
+        "markers": [
+          {
+            "x": 84.6,
+            "y": 23.6,
+            "text": "Two confidence levels instead of percentages: spoken facts (Explicit) start checked with their exact quote."
+          },
+          {
+            "x": 49.3,
+            "y": 47.6,
+            "text": "Inferred fields start unchecked with a source quote so clinicians do not approve everything without reading."
+          },
+          {
+            "x": 84.6,
+            "y": 69.6,
+            "text": "If an inferred suggestion has no verifiable source, it is flagged as \"No source · review\"."
+          },
+          {
+            "x": 49.3,
+            "y": 84.3,
+            "text": "Clear boundary: prescriptions stay outside the AI draft and always go through a separate safety check."
+          }
+        ]
+      },
+      "problem": {
+        "title": "The Problem",
+        "intro": "In the production mobile app, all home-visit documentation went through one manual form and a flat history list:",
+        "items": [
+          "Repetitive manual entry: clinicians opened a separate modal for each data point (vitals, medication, glucose, weight, supplies) and typed the note into one generic text box, with no difference between first visit and follow-up or clinical role.",
+          "Scattered context before entering the home: checking what happened in past visits meant opening a chronological list and expanding cards one by one.",
+          "The hidden risk of \"adding AI\": prior research on clinical scribes showed that when they fail, UX is the reason. If clinicians distrust the output, they write their own note \"just in case\" (double work); if fixing it takes too long, time savings vanish; and if AI lives on another screen, nobody uses it."
+        ],
+        "sketch": {
+          "variant": "clinical",
+          "title": "How a visit was documented in production",
+          "note": "Sketch of the previous mobile app flow.",
+          "screen": "Visit history",
+          "field_a": "Visit #18 · Open card",
+          "field_b": "Visit #17 · Open card",
+          "confirm": "Progress note (free text)",
+          "warning": "No interaction check or drafting help",
+          "steps": [
+            "Open the chronological list and expand past visits one by one to look for allergies and open tasks.",
+            "Enter each reading in separate modals (vitals, glucose, weight, supplies) during the visit.",
+            "Write the full note in one generic text box, the same for doctors and nurses, with no prescription safety check."
+          ]
+        }
+      },
+      "insight": {
+        "title": "The pivot: AI suggests, the clinician signs",
+        "body": "Instead of adding a separate chat or silently auto-filling the medical record, we placed AI in the two highest-load moments — before entering and during the consultation — under one strict rule: a draft is never a record. Nothing is saved until the clinician sees whether each field was spoken or inferred (with its source quote) and chooses what to apply. High-risk clinical actions like prescribing stay outside the draft on purpose."
+      },
+      "flow": {
+        "title": "A home visit, step by step",
+        "desc": "Mobile-native assistance with clear human oversight from start to finish.",
+        "steps": [
+          {
+            "actor": "Before entering · Clinician",
+            "text": "Opens the patient profile and sees the pre-visit AI summary: a short synthesis and up to 6 alerts sorted by severity (severe allergies, abnormal vitals, polypharmacy and follow-ups), with a reminder to verify critical facts."
+          },
+          {
+            "actor": "During the visit · Clinician + AI",
+            "text": "Turns on the optional ambient scribe bar inside the encounter (works the same for admission and SOAP follow-up) and talks with the patient without leaving the screen."
+          },
+          {
+            "actor": "After the visit · Clinician",
+            "text": "Opens the draft review panel, where fields are grouped by section with their confidence level and source quote. Accepts or skips field by field and applies only approved items into the editable form."
+          },
+          {
+            "actor": "When prescribing · Rules + Clinician",
+            "text": "Prescriptions follow an explicit flow outside the AI draft. A deterministic check verifies allergies, interactions and duplicates; when a contraindication appears, it requires a recorded confirmation (override) without blocking medical judgment."
+          },
+          {
+            "actor": "Before signing · Clinician",
+            "text": "Reviews the final summary with the provenance tag in metadata and the audit block for overridden alerts, then signs (the encounter becomes read-only)."
+          }
+        ]
+      },
+      "gallery": {
+        "title": "Mobile app flows (Iteration 2)",
+        "desc": "Screenshots and recordings from a rebuilt mobile demo with fictional data (\"Clínica Aurora\", UI in Spanish), showing the validated design plus the Iteration 2 improvements.",
+        "items": [
+          {
+            "src": "/videos/cases/ia-clinica-scribe-flow-poster.webp",
+            "video": "/videos/cases/ia-clinica-scribe-flow.mp4",
+            "width": 1440,
+            "height": 900,
+            "caption": "Ambient scribe and calibrated review: start listening, process the visit, check two inferred fields with quotes, skip the unsourced item, and apply to editable fields with provenance tags."
+          },
+          {
+            "src": "/videos/cases/ia-clinica-edge-cases-poster.webp",
+            "video": "/videos/cases/ia-clinica-edge-cases.mp4",
+            "width": 1440,
+            "height": 900,
+            "caption": "Home-care failure states (Iteration 2): noisy audio returns a partial draft with no made-up filler text; offline visits queue audio locally without blocking manual entry or overwriting what the clinician typed."
+          },
+          {
+            "src": "/images/cases/ia-clinica-briefing-cds.webp",
+            "width": 2400,
+            "height": 1500,
+            "caption": "Left: pre-visit AI summary sorted by severity. Right: rule-based prescription check (NSAID + Clopidogrel contraindication with traceable override) and pre-signature audit with AI metadata."
+          }
+        ]
+      },
+      "decisions": {
+        "title": "Key decisions",
+        "desc": "Each decision balances calibrated trust, mobile readability and clinical safety.",
+        "items": [
+          {
+            "title": "Two confidence levels with a source, never a percentage",
+            "body": "An \"87% confidence\" badge does not tell a doctor what to check. Separating spoken facts (explicit) from inferred suggestions (unchecked by default and paired with a quote) lets clinicians verify items in seconds without rereading the whole note.",
+            "image": {
+              "src": "/images/cases/crops/ia-clinica-confidence.webp",
+              "width": 2400,
+              "height": 482,
+              "alt": "Comparison between a pre-checked explicit field with a direct quote and an unchecked inferred field with a source quote."
+            }
+          },
+          {
+            "title": "Friction matched to risk: prescriptions stay outside AI",
+            "body": "The scribe can propose vital signs and clinical scales (Barthel, Braden, Downton, Zarit) when spoken aloud, but prescriptions stay out on purpose. Ordering medication runs through a rule-based safety check with a required, traceable override for contraindications.",
+            "image": {
+              "src": "/images/cases/crops/ia-clinica-override.webp",
+              "width": 2400,
+              "height": 422,
+              "alt": "Red contraindication banner for NSAID + Clopidogrel with required confirmation checkbox and pre-signature audit block."
+            }
+          },
+          {
+            "title": "The draft lands in the same editable fields",
+            "body": "Approved suggestions populate the standard forms for each clinical method (admission, SOAP, nursing, therapy) instead of creating a parallel flow. Clinicians keep full editing control before signing."
+          },
+          {
+            "title": "Role × specialty and first visit separate from follow-up",
+            "body": "Clinical role sets the documentation method (SOAP for physicians, flowsheet for nursing, DAP for therapy), while specialty tunes fields and sorts ICD-10 diagnoses without hiding comorbidities."
+          },
+          {
+            "title": "One severity language across the entire app",
+            "body": "A shared severity dot (high, moderate, info) aligns the pre-visit summary, prescription alerts and signature audit so red never means two different things on two different screens."
+          },
+          {
+            "title": "Tools named by moment of use, not by model",
+            "body": "Naming features after when clinicians use them (\"pre-visit summary\", \"ambient scribe\") rather than the underlying AI model aligns clinical UX with per-organization spend control."
+          }
+        ]
+      },
+      "pivots": {
+        "title": "Course corrections",
+        "desc": "Changes made after testing v1 with physicians and nurses, plus Iteration 2 improvements for calibrated trust and home-care failure states.",
+        "items": [
+          {
+            "before": "Inline vital-sign sparklines inside the SOAP form during the visit",
+            "after": "Clean capture form; historical trends moved out of active data entry",
+            "why": "Tests with physicians and nurses showed sparklines added visual noise during the visit without enough value, so we removed them from the prototype.",
+            "sketch": {
+              "id": "clinical-vitals",
+              "before": {
+                "vital_a": "BP + sparkline",
+                "vital_b": "HR + sparkline",
+                "noise": "Visual clutter while recording"
+              },
+              "after": {
+                "vital_a": "BP",
+                "vital_b": "HR",
+                "clean": "Fast, clean mobile entry"
+              }
+            }
+          },
+          {
+            "before": "Complex medication reconciliation step during admission (5 mismatch types)",
+            "after": "Read-only current medication list + new prescriptions using the same safety modal",
+            "why": "The first version assumed a clinical pharmacist workflow with hospital discharge papers that did not match real home visits."
+          },
+          {
+            "before": "When opening the review panel (v1), 100% of fields were pre-checked by default",
+            "after": "Only explicit fields start checked; inferred fields start unchecked and require a quote (Iteration 2)",
+            "why": "Pre-checking inferred fields encourages rubber-stamping and breaks the promise of field-by-field review.",
+            "sketch": {
+              "id": "clinical-defaults",
+              "before": {
+                "explicit": "AI · Explicit (checked)",
+                "inferred": "AI ~ · Inferred (checked)"
+              },
+              "after": {
+                "explicit": "AI · Explicit (checked)",
+                "inferred": "AI ~ · Inferred (unchecked)",
+                "quote": "Mandatory source quote"
+              }
+            }
+          },
+          {
+            "before": "Happy path only, with no AI provenance record after applying the draft (v1)",
+            "after": "Partial-audio and offline queue states, plus an \"AI-assisted\" stamp in metadata (Iteration 2)",
+            "why": "In home care, audio and signal fail, and clinicians often delete written caveats while editing text — provenance has to live in metadata, not editable prose.",
+            "sketch": {
+              "id": "clinical-degraded",
+              "before": {
+                "audio": "Clean audio",
+                "draft": "Full draft"
+              },
+              "after": {
+                "partial": "Partial draft",
+                "offline": "Offline queue",
+                "metadata": "Metadata: AI-assisted"
+              }
+            }
+          }
+        ]
+      },
+      "results": {
+        "title": "Validation and planned metrics",
+        "desc": "This is a working prototype validated in user tests as an improvement over the production app; it does not have production metrics yet.",
+        "items": [
+          "Validated in sessions with physicians and nurses: they confirmed the split between admission and follow-up, the field-by-field review pattern, and helped cut noisy elements like inline vital sparklines early.",
+          "Decisions aligned with clinical-scribe adoption research and human-oversight requirements for high-risk clinical software (AI Act / MDR).",
+          "Launch metrics defined ahead of rollout: post-acceptance edit load (accepting and rewriting is a false win), acceptance vs. skip rate split by explicit vs. inferred confidence, sustained usage after initial visits, and traceable override rates on prescriptions."
+        ]
+      },
+      "learnings": {
+        "title": "Learnings",
+        "items": [
+          {
+            "title": "In clinical AI, distrust costs twice as much.",
+            "body": "If checking where a suggestion came from takes more effort than writing it by hand, clinicians end up writing their own backup note."
+          },
+          {
+            "title": "Defaults decide whether human oversight is real.",
+            "body": "A review panel that pre-checks inferences teaches users to tap Apply without reading. Leaving inferred fields unchecked makes review real."
+          },
+          {
+            "title": "Designing with AI also means deciding where NOT to put it.",
+            "body": "Keeping prescriptions outside the generative draft and backing them with deterministic rules and recorded overrides protects both patient and clinician."
+          },
+          {
+            "title": "Provenance cannot rely on editable text.",
+            "body": "Clinicians edit progress notes and delete written caveats; the record of AI assistance belongs in signed metadata."
+          }
+        ]
+      },
+      "related": {
+        "label": "Prototyped with the Discovery Hub",
+        "text": "Built on the React Native prototyping hub and aligned by agent catalog with AI Agent Spend Control. See how the Hub works."
+      }
+    },
     "design_system": {
       "badges": [
         "Design System",
         "Tokens",
-        "Web + Mobile"
+        "Web + Mobile",
+        "2025–2026"
       ],
       "title": "A design system that lives in code",
       "subtitle": "Two shared libraries, one for web and one for mobile, used by 8 product frontends. Every decision is recorded in one place.",
-      "role_val": "Product Designer: token definition, migration lead and close work with engineering",
+      "role_val": "Product Designer: token definition, migration work and close collaboration with engineering",
       "company_val": "HealthTech (NDA)",
       "duration_val": "3–4 week migration",
       "status_val": "Used by 8 frontends",
+      "live_catalog_cta": "Open live catalog",
+      "repo_cta": "View repo on GitHub",
       "summary": {
         "problem": "Each frontend built its own UI: three different mobile libraries, hard-coded colors and a Figma file that no longer matched production.",
         "solution": "Two shared libraries, one per platform, built on semantic tokens and governed through PRs, ADRs and versioned releases.",
@@ -1090,23 +1370,18 @@
         ]
       },
       "pivots": {
-        "title": "Before and after",
-        "desc": "The deeper changes the system left behind.",
+        "title": "Course corrections",
+        "desc": "What we had to adjust during the migration and when taking components to real screens.",
         "items": [
           {
-            "before": "Three mobile libraries, one per app, with duplicated components",
-            "after": "A single mobile library shared by the 3 apps",
-            "why": "A component is designed, fixed and improved once."
+            "before": "Relying on AI to migrate each frontend almost automatically",
+            "after": "Using AI for impact maps and visual diffs, with manual screen-by-screen review",
+            "why": "We could not trust a fully automated migration: every screen was reviewed with QA to catch visual glitches or bugs before each frontend adopted the new version."
           },
           {
-            "before": "Colors hard-coded in every component",
-            "after": "Semantic tokens with light and dark values",
-            "why": "Dark mode came from the tokens, and a rebrand would come down to changing the primitives."
-          },
-          {
-            "before": "Figma as the reference, drifting from production",
-            "after": "Code as the only source: Figma was used to migrate and then deprecated",
-            "why": "The design and what users see became the same thing."
+            "before": "Migrating the base components just as defined at the start",
+            "after": "Fixing existing components and adding new variants for dense data screens",
+            "why": "When we took the library into screens with a large amount of data, some components did not scale well and had to be reworked with new variants."
           }
         ]
       },

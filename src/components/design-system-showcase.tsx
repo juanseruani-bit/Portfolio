@@ -219,11 +219,11 @@ export function DesignSystemTokenSandbox() {
         <div className="px-5 py-4 border-b border-border bg-muted flex flex-wrap items-center justify-between gap-3">
           <div>
             <p className="text-sm font-semibold text-foreground">
-              {isEs ? "Probá el modelo de tokens en vivo" : "Try the token model live"}
+              {isEs ? "Probar el modelo de tokens en vivo" : "Try the token model live"}
             </p>
             <p className="text-xs text-muted-foreground">
               {isEs
-                ? "Cambiá el modo o la marca (Tier 1): los componentes cambian sin tocar su código."
+                ? "Al cambiar el modo o la marca (Tier 1), los componentes se actualizan sin tocar su código."
                 : "Switch mode or brand (Tier 1): components update with zero code changes."}
             </p>
           </div>

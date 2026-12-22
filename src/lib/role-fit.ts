@@ -2,8 +2,9 @@ export type FitLevel = "high" | "partial" | "low"
 
 export type CaseSlug =
   | "discovery-hub"
-  | "consumo-ia"
   | "optimizador-rutas"
+  | "ia-clinica"
+  | "consumo-ia"
   | "design-system"
 
 export type PresetId =
@@ -27,22 +28,27 @@ export type RoleFitResult = {
 
 export const CASE_META: Record<
   CaseSlug,
-  { to: string; projectKey: "discovery_hub" | "ai_usage" | "routes" | "design_system"; badgeClass: string }
+  { to: string; projectKey: "discovery_hub" | "ai_usage" | "routes" | "clinical_ai" | "design_system"; badgeClass: string }
 > = {
   "discovery-hub": {
     to: "/proyectos/discovery-hub",
     projectKey: "discovery_hub",
     badgeClass: "bg-violet-700",
   },
-  "consumo-ia": {
-    to: "/proyectos/consumo-ia",
-    projectKey: "ai_usage",
-    badgeClass: "bg-indigo-600",
-  },
   "optimizador-rutas": {
     to: "/proyectos/optimizador-rutas",
     projectKey: "routes",
     badgeClass: "bg-teal-700",
+  },
+  "ia-clinica": {
+    to: "/proyectos/ia-clinica",
+    projectKey: "clinical_ai",
+    badgeClass: "bg-violet-600",
+  },
+  "consumo-ia": {
+    to: "/proyectos/consumo-ia",
+    projectKey: "ai_usage",
+    badgeClass: "bg-indigo-600",
   },
   "design-system": {
     to: "/proyectos/design-system",
@@ -99,11 +105,11 @@ export const ROLE_FIT_PRESETS: Record<"es" | "en", Record<PresetId, RoleFitResul
       recommendedCases: [
         {
           slug: "discovery-hub",
-          reason: "Detalla el monorepo de prototipado en código y las skills de Claude Code que conectan discovery con QA.",
+          reason: "Detalla el monorepo de prototipado en código, las 4 skills de Claude Code y el harness de verificación que conectan discovery con QA.",
         },
         {
           slug: "design-system",
-          reason: "Muestra gobernanza de componentes en código, tokens y migración MUI 4 → 7 en ~3–4 semanas.",
+          reason: "Muestra gobernanza de componentes en código, tokens, catálogo público en vivo y migración MUI 4 → 7 en ~3–4 semanas.",
         },
       ],
       gaps: [
@@ -120,7 +126,7 @@ export const ROLE_FIT_PRESETS: Record<"es" | "en", Record<PresetId, RoleFitResul
       strengths: [
         "Dos bibliotecas en uso en 8 frontends: web (React + MUI 7) y mobile (3 bibliotecas React Native unificadas en 1).",
         "Migración de MUI 4 a 7 en ~3–4 semanas apoyada en agentes de IA para mapear impacto y revisar diferencias visuales pantalla por pantalla.",
-        "Tokens semánticos compartidos (con soporte para dark mode), PRs, ADRs y skill de release en GitHub.",
+        "Tokens semánticos compartidos (con soporte para dark mode), PRs, ADRs, skill de release en GitHub e implementación pública de referencia con catálogo en vivo.",
       ],
       recommendedCases: [
         {
@@ -145,17 +151,17 @@ export const ROLE_FIT_PRESETS: Record<"es" | "en", Record<PresetId, RoleFitResul
         "Experiencia concreta diseñando productos alrededor de agentes de IA y automatizando el propio flujo de diseño con skills de Claude Code.",
       strengths: [
         "Diseño en producción del control de gasto y cortes por organización para agentes de IA (notas clínicas, análisis de imágenes y soporte).",
-        "Construcción de 3 skills de agentes para discovery, usuarios sintéticos (12 personas YAML + rúbrica de 10 principios) y handoff a QA.",
+        "Construcción de 4 skills de agentes (discovery-start, discovery-phase, synth-run y handoff) con harness determinista de verificación y 12 personas YAML.",
         "Prototipado de patrones UX de output de IA (ambient scribe y revisión campo por campo con nivel de confianza y cita de origen).",
       ],
       recommendedCases: [
         {
-          slug: "discovery-hub",
-          reason: "Muestra uso práctico y estructurado de agentes de IA en discovery, testing sintético y handoff.",
+          slug: "ia-clinica",
+          reason: "Muestra diseño mobile de output de IA: escriba ambiental, confianza binaria con cita de origen y manejo de fallas.",
         },
         {
-          slug: "consumo-ia",
-          reason: "Muestra decisiones de producto y negocio alrededor de agentes de IA ya en producción.",
+          slug: "discovery-hub",
+          reason: "Muestra uso práctico y estructurado de agentes de IA en discovery, testing sintético y handoff.",
         },
       ],
       gaps: [
@@ -205,11 +211,11 @@ export const ROLE_FIT_PRESETS: Record<"es" | "en", Record<PresetId, RoleFitResul
       recommendedCases: [
         {
           slug: "discovery-hub",
-          reason: "Walks through the code prototyping monorepo and the Claude Code skills linking discovery to QA.",
+          reason: "Walks through the code prototyping monorepo, the 4 Claude Code skills, and the verification harness linking discovery to QA.",
         },
         {
           slug: "design-system",
-          reason: "Shows code-first component governance, tokens, and a 3–4 week MUI 4 to 7 migration.",
+          reason: "Shows code-first component governance, tokens, live public catalog, and a 3–4 week MUI 4 to 7 migration.",
         },
       ],
       gaps: [
@@ -226,7 +232,7 @@ export const ROLE_FIT_PRESETS: Record<"es" | "en", Record<PresetId, RoleFitResul
       strengths: [
         "Two shared libraries used across 8 frontends: web (React + MUI 7) and mobile (3 React Native libraries merged into 1).",
         "Executed an MUI 4 to 7 migration in ~3–4 weeks using AI agents for impact mapping and screen-by-screen visual checks.",
-        "Shared semantic tokens (supporting dark mode), governance via PRs and ADRs, and a GitHub release skill.",
+        "Shared semantic tokens (supporting dark mode), governance via PRs and ADRs, a GitHub release skill, and a public reference repo with a live catalog.",
       ],
       recommendedCases: [
         {
@@ -251,17 +257,17 @@ export const ROLE_FIT_PRESETS: Record<"es" | "en", Record<PresetId, RoleFitResul
         "Hands-on experience designing products around AI agents and building agent workflows to improve product discovery and handoff.",
       strengths: [
         "Shipped spend control and per-organization cutoffs for production AI agents (clinical notes, image analysis, and support).",
-        "Built 3 Claude Code skills for discovery, synthetic usability testing (12 YAML personas + 10-principle UX rubric), and QA handoff.",
+        "Built 4 Claude Code skills (discovery-start, discovery-phase, synth-run, handoff) with a deterministic verification harness and 12 YAML personas.",
         "Prototyped AI output UX patterns (ambient clinical scribe and field-by-field review with confidence badges and source quotes).",
       ],
       recommendedCases: [
         {
-          slug: "discovery-hub",
-          reason: "Shows practical, structured use of AI agents across discovery, synthetic testing, and handoff.",
+          slug: "ia-clinica",
+          reason: "Shows mobile AI output UX: ambient scribe, binary confidence with source quotes, and offline/partial failure states.",
         },
         {
-          slug: "consumo-ia",
-          reason: "Shows product and business decisions around AI agents already running in production.",
+          slug: "discovery-hub",
+          reason: "Shows practical, structured use of AI agents across discovery, synthetic testing, and handoff.",
         },
       ],
       gaps: [

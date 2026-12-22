@@ -201,12 +201,86 @@ function RoutesToolbar({ side, l }: { side: Side; l: Labels }) {
   )
 }
 
+/** Clinical AI · inline vitals sparklines during visit vs. clean capture form */
+function ClinicalVitals({ side, l }: { side: Side; l: Labels }) {
+  if (side === "before") {
+    return (
+      <SketchFrame className="space-y-1.5">
+        <div className="flex items-center justify-between gap-2 rounded border border-border p-1.5">
+          <span className="text-muted-foreground">{l.vital_a}</span>
+          <span className="h-3 w-12 rounded bg-muted" />
+        </div>
+        <div className="flex items-center justify-between gap-2 rounded border border-border p-1.5">
+          <span className="text-muted-foreground">{l.vital_b}</span>
+          <span className="h-3 w-12 rounded bg-muted" />
+        </div>
+        <p className="text-muted-foreground">{l.noise}</p>
+      </SketchFrame>
+    )
+  }
+  return (
+    <SketchFrame className="space-y-2">
+      <div className="flex flex-wrap gap-1.5">
+        <Chip on>{l.vital_a}</Chip>
+        <Chip on>{l.vital_b}</Chip>
+      </div>
+      <p className="text-muted-foreground">{l.clean}</p>
+    </SketchFrame>
+  )
+}
+
+/** Clinical AI · 100% pre-checked fields vs. explicit pre-checked + inferred unchecked with source quote */
+function ClinicalDefaults({ side, l }: { side: Side; l: Labels }) {
+  if (side === "before") {
+    return (
+      <SketchFrame className="space-y-1.5">
+        <p className="flex items-center gap-1.5 text-muted-foreground"><span className="inline-block h-3 w-3 rounded bg-muted-foreground" />{l.explicit}</p>
+        <p className="flex items-center gap-1.5 text-muted-foreground"><span className="inline-block h-3 w-3 rounded bg-muted-foreground" />{l.inferred}</p>
+      </SketchFrame>
+    )
+  }
+  return (
+    <SketchFrame className="space-y-1.5">
+      <p className="flex items-center gap-1.5 text-foreground font-medium"><span className="inline-block h-3 w-3 rounded bg-primary" />{l.explicit}</p>
+      <p className="flex items-center gap-1.5 text-amber-800 dark:text-amber-300"><span className="inline-block h-3 w-3 rounded border border-amber-500" />{l.inferred}</p>
+      <p className="pl-4 text-muted-foreground">{l.quote}</p>
+    </SketchFrame>
+  )
+}
+
+/** Clinical AI · happy path only vs. partial draft + offline queue + metadata stamp */
+function ClinicalDegraded({ side, l }: { side: Side; l: Labels }) {
+  if (side === "before") {
+    return (
+      <SketchFrame className="flex flex-wrap items-center gap-1.5">
+        <Chip>{l.audio}</Chip>
+        <Arrow />
+        <Chip>{l.draft}</Chip>
+      </SketchFrame>
+    )
+  }
+  return (
+    <SketchFrame className="space-y-1.5">
+      <div className="flex flex-wrap gap-1.5">
+        <Chip on>{l.partial}</Chip>
+        <Chip on>{l.offline}</Chip>
+      </div>
+      <div className="flex items-center gap-1.5">
+        <Chip>{l.metadata}</Chip>
+      </div>
+    </SketchFrame>
+  )
+}
+
 const sketches = {
   "ai-period": AiPeriod,
   "ai-limits": AiLimits,
   "ai-expiry": AiExpiry,
   "routes-pin": RoutesPin,
   "routes-toolbar": RoutesToolbar,
+  "clinical-vitals": ClinicalVitals,
+  "clinical-defaults": ClinicalDefaults,
+  "clinical-degraded": ClinicalDegraded,
 } as const
 
 export type SketchId = keyof typeof sketches
@@ -219,10 +293,13 @@ export function PivotSketch({ sketch, side }: { sketch: PivotSketchContent; side
 
 /* ─── Routes · how schedules were built before (no captures of the old system exist) ─── */
 
-export interface BeforeFlowContent { title: string; note: string; screen: string; field_a: string; field_b: string; confirm: string; warning: string; steps: string[] }
+export interface BeforeFlowContent { variant?: "routes" | "clinical"; title: string; note: string; screen: string; field_a: string; field_b: string; confirm: string; warning: string; steps: string[] }
 
 export function BeforeFlowSketch({ c }: { c: BeforeFlowContent }) {
-  const { t } = useTranslation()
+  const { t, i18n } = useTranslation()
+  const isClinical = c.variant === "clinical"
+  const isEn = i18n.resolvedLanguage?.startsWith("en")
+  const clinicalModals = isEn ? ["Vitals", "Glucose", "Weight", "Supplies"] : ["Vitales", "Glucosa", "Peso", "Insumos"]
   return (
     <figure className="rounded-xl border border-border bg-card p-5 md:p-6">
       <figcaption className="mb-5 flex flex-wrap items-baseline justify-between gap-2">
@@ -234,28 +311,59 @@ export function BeforeFlowSketch({ c }: { c: BeforeFlowContent }) {
           <li key={step} className="relative">
             {/* The mini screens are decorative: the step text carries the meaning */}
             <div aria-hidden="true" className="flex h-32 flex-col rounded-md border border-dashed border-border bg-background p-3 text-[11px]">
-              {i === 0 && (
+              {isClinical ? (
                 <>
-                  <p className="mb-2 font-semibold text-foreground">{c.screen}</p>
-                  <p className="text-muted-foreground">{c.field_a}</p>
-                  <span className="mb-2 mt-1 block h-4 rounded border border-border" />
-                  <p className="text-muted-foreground">{c.field_b}</p>
-                  <span className="mt-1 block h-4 rounded border border-border" />
+                  {i === 0 && (
+                    <div className="space-y-1.5">
+                      <p className="font-semibold text-foreground">{c.screen}</p>
+                      <span className="block rounded border border-border px-2 py-1 text-muted-foreground">{c.field_a}</span>
+                      <span className="block rounded border border-border px-2 py-1 text-muted-foreground">{c.field_b}</span>
+                    </div>
+                  )}
+                  {i === 1 && (
+                    <div className="grid grid-cols-2 gap-1.5 my-auto">
+                      {clinicalModals.map((label) => (
+                        <span key={label} className="rounded border border-border p-1.5 text-center text-muted-foreground">{label}</span>
+                      ))}
+                    </div>
+                  )}
+                  {i === 2 && (
+                    <div className="flex flex-1 flex-col justify-between">
+                      <p className="font-semibold text-foreground">{c.confirm}</p>
+                      <div className="flex-1 my-1.5 rounded border border-border bg-muted/40 p-1.5 space-y-1">
+                        <Bar w="w-28" />
+                        <Bar w="w-20" />
+                      </div>
+                      <p className="text-[10px] text-amber-800 dark:text-amber-300">{c.warning}</p>
+                    </div>
+                  )}
                 </>
-              )}
-              {i === 1 && (
-                <div className="flex flex-1 flex-col justify-end gap-2">
-                  <Bar w="w-24" />
-                  <Bar w="w-16" />
-                  <span className="mt-auto self-end rounded bg-primary px-2.5 py-1 font-semibold text-primary-foreground">{c.confirm}</span>
-                </div>
-              )}
-              {i === 2 && (
-                <div className="flex flex-1 items-center">
-                  <p className="flex items-start gap-2 rounded border border-amber-500 p-2 text-amber-800 dark:text-amber-300">
-                    <TriangleAlert className="h-4 w-4 shrink-0" />{c.warning}
-                  </p>
-                </div>
+              ) : (
+                <>
+                  {i === 0 && (
+                    <>
+                      <p className="mb-2 font-semibold text-foreground">{c.screen}</p>
+                      <p className="text-muted-foreground">{c.field_a}</p>
+                      <span className="mb-2 mt-1 block h-4 rounded border border-border" />
+                      <p className="text-muted-foreground">{c.field_b}</p>
+                      <span className="mt-1 block h-4 rounded border border-border" />
+                    </>
+                  )}
+                  {i === 1 && (
+                    <div className="flex flex-1 flex-col justify-end gap-2">
+                      <Bar w="w-24" />
+                      <Bar w="w-16" />
+                      <span className="mt-auto self-end rounded bg-primary px-2.5 py-1 font-semibold text-primary-foreground">{c.confirm}</span>
+                    </div>
+                  )}
+                  {i === 2 && (
+                    <div className="flex flex-1 items-center">
+                      <p className="flex items-start gap-2 rounded border border-amber-500 p-2 text-amber-800 dark:text-amber-300">
+                        <TriangleAlert className="h-4 w-4 shrink-0" />{c.warning}
+                      </p>
+                    </div>
+                  )}
+                </>
               )}
             </div>
             <p className="mt-3 text-sm text-muted-foreground">{step}</p>

@@ -70,7 +70,7 @@ export function CaseVideo({ src, poster, label, width, height, className }: Case
         onPause={() => setPlaying(false)}
         className="block w-full h-auto rounded-lg border bg-white"
       >
-        <source src={src} type="video/mp4" />
+        <source src={src} type={src.endsWith(".webm") ? "video/webm" : "video/mp4"} />
       </video>
       <button
         type="button"

@@ -17,18 +17,10 @@ const projects: { key: string; to: string; year?: string; badgeClass: string; ta
     key: "discovery_hub",
     to: "/proyectos/discovery-hub",
     featured: true,
-    year: "2025",
+    year: "2025–2026",
     badgeClass: "bg-violet-700",
     tags: ["React", "Claude Code", "UX Engineering"],
     cover: { src: "/images/cases/hub-playground.webp", position: "0% 0%", gradient: "from-violet-500/25 via-indigo-500/15 to-transparent" },
-  },
-  {
-    key: "ai_usage",
-    to: "/proyectos/consumo-ia",
-    year: "2026",
-    badgeClass: "bg-indigo-600",
-    tags: ["Product Strategy", "AI", "B2B SaaS"],
-    cover: { src: "/images/cases/crops/thumb-ai-balance.webp", position: "0% 0%", gradient: "from-indigo-500/25 via-violet-500/15 to-transparent" },
   },
   {
     key: "routes",
@@ -39,9 +31,25 @@ const projects: { key: string; to: string; year?: string; badgeClass: string; ta
     cover: { src: "/images/cases/crops/thumb-routes-gantt.webp", position: "0% 0%", gradient: "from-teal-500/25 via-sky-500/15 to-transparent" },
   },
   {
+    key: "clinical_ai",
+    to: "/proyectos/ia-clinica",
+    year: "2026",
+    badgeClass: "bg-violet-600",
+    tags: ["AI UX", "Human-in-the-Loop", "Mobile"],
+    cover: { src: "/images/cases/crops/thumb-clinical-mobile.webp", position: "50% 0%", gradient: "from-violet-500/25 via-fuchsia-500/15 to-transparent" },
+  },
+  {
+    key: "ai_usage",
+    to: "/proyectos/consumo-ia",
+    year: "2026",
+    badgeClass: "bg-indigo-600",
+    tags: ["Product Strategy", "AI", "B2B SaaS"],
+    cover: { src: "/images/cases/crops/thumb-ai-balance.webp", position: "0% 0%", gradient: "from-indigo-500/25 via-violet-500/15 to-transparent" },
+  },
+  {
     key: "design_system",
     to: "/proyectos/design-system",
-    featured: true,
+    year: "2025–2026",
     badgeClass: "bg-fuchsia-700",
     tags: ["Design Tokens", "MUI", "React Native"],
     cover: { src: "/images/cases/ds-library-states.webp", position: "100% 45%", gradient: "from-fuchsia-500/25 via-violet-500/15 to-transparent" },
@@ -76,7 +84,7 @@ function HeroVisual() {
               <span className="h-2.5 w-2.5 rounded-full bg-zinc-400 dark:bg-zinc-600" />
               <span className="h-2.5 w-2.5 rounded-full bg-zinc-400 dark:bg-zinc-600" />
               <span className="h-2.5 w-2.5 rounded-full bg-zinc-400 dark:bg-zinc-600" />
-              <span className="ml-3 text-xs font-mono text-muted-foreground truncate">discovery-hub / alertas</span>
+              <span className="ml-3 text-xs font-mono text-muted-foreground truncate">{t("home.hero.visual_bar")}</span>
             </div>
             <div className="aspect-[4/3] bg-white overflow-hidden">
               {/* Desktop-only visual: below lg the <source> doesn't match, so phones get the 1px placeholder instead of downloading the screenshot */}

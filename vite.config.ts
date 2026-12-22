@@ -11,8 +11,9 @@ const SITE_NAME = "Juan Sebastián Ruani"
 // Keep in sync with the routes in src/App.tsx and the rewrites in vercel.json.
 const CASE_PAGES = [
   { slug: "discovery-hub", copy: "case_study" },
-  { slug: "consumo-ia", copy: "product_cases.ai_usage" },
   { slug: "optimizador-rutas", copy: "product_cases.routes" },
+  { slug: "ia-clinica", copy: "product_cases.clinical_ai" },
+  { slug: "consumo-ia", copy: "product_cases.ai_usage" },
   { slug: "design-system", copy: "product_cases.design_system" },
 ]
 

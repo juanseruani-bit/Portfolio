@@ -30,10 +30,68 @@ const techStack = [
 
 // The cases that came out of the Hub. Title and outcome reuse the home card copy.
 const outcomeCases = [
-  { key: "ai_usage", to: "/proyectos/consumo-ia", label: "built_label", src: "/images/cases/crops/thumb-ai-balance.webp", position: "0% 0%" },
   { key: "routes", to: "/proyectos/optimizador-rutas", label: "built_label", src: "/images/cases/crops/thumb-routes-gantt.webp", position: "0% 0%" },
+  { key: "clinical_ai", to: "/proyectos/ia-clinica", label: "built_label", src: "/images/cases/crops/thumb-clinical-mobile.webp", position: "50% 0%" },
+  { key: "ai_usage", to: "/proyectos/consumo-ia", label: "built_label", src: "/images/cases/crops/thumb-ai-balance.webp", position: "0% 0%" },
   { key: "design_system", to: "/proyectos/design-system", label: "base_label", src: "/images/cases/ds-library-states.webp", position: "100% 45%" },
 ] as const
+
+const PERSONA_YAML = {
+  es: `synthetic_user:
+  id: ops-coordinador
+  environment: web-backoffice
+
+  persona:
+    rol: "Coordinador de operaciones"
+    tech_savviness: media
+    contexto_emocional: >
+      Reactivo a solicitudes entrantes,
+      coordina bajo presión de tiempo
+    metas:
+      - "Atender solicitudes a tiempo"
+      - "Verificar documentación sin trabas"
+    frustraciones:
+      - "Solicitudes sin estado claro"
+      - "Flujos de verificación largos"
+      - "No saber qué falta para avanzar"
+
+  comportamiento:
+    lectura: escanea
+    paciencia: media
+    ante_error: reintenta_1_vez
+
+  foco: >
+    Claridad de flujo bajo presión:
+    estado, priorización, longitud
+    de los flujos.`,
+  en: `synthetic_user:
+  id: ops-coordinator
+  environment: web-backoffice
+
+  persona:
+    role: "Operations coordinator"
+    tech_savviness: medium
+    emotional_context: >
+      Reactive to incoming requests,
+      coordinates under time pressure
+    goals:
+      - "Handle requests on time"
+      - "Verify documentation without blockers"
+    frustrations:
+      - "Requests with unclear status"
+      - "Long verification flows"
+      - "Not knowing what is missing to move forward"
+
+  behavior:
+    reading: scans
+    patience: medium
+    on_error: retries_once
+
+  focus: >
+    Flow clarity under pressure:
+    status, prioritization, and
+    flow length.`,
+} as const
 
 type CycleStep = { title: string; text: string; ai: boolean }
 type SynthReport = {
@@ -48,7 +106,8 @@ const h3 = "text-xl font-semibold tracking-tight"
 
 /* ─── component ─── */
 export function CaseStudyPage() {
-  const { t } = useTranslation()
+  const { t, i18n } = useTranslation()
+  const isEn = i18n.resolvedLanguage?.startsWith("en")
   useDocumentTitle(t('case_study.title'))
 
   const steps = t('case_study.cycle.steps', { returnObjects: true }) as CycleStep[]
@@ -251,7 +310,7 @@ export function CaseStudyPage() {
         <m.h2 variants={fadeIn} className={cn(h2, "mb-4")}>{t('case_study.outcomes.title')}</m.h2>
         <m.p variants={fadeIn} className="text-lg text-muted-foreground mb-10 max-w-[700px]">{t('case_study.outcomes.desc')}</m.p>
 
-        <m.div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-16" variants={stagger}>
+        <m.div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-16" variants={stagger}>
           {outcomeCases.map((c) => (
             <m.div key={c.key} variants={fadeIn}>
               <Link to={c.to} className="block h-full rounded-xl group" aria-labelledby={`outcome-${c.key}-title`} aria-describedby={`outcome-${c.key}-text`}>
@@ -414,7 +473,7 @@ export function CaseStudyPage() {
             <p className="text-muted-foreground mt-6 max-w-[700px]">{t('case_study.anatomy.spec')}</p>
           </div>
 
-          {/* The 3 AI agents */}
+          {/* The 4 AI agents */}
           <div>
             <h3 className={cn(h3, "mb-3")}>{t('case_study.skills.title')}</h3>
             <p className="text-muted-foreground mb-8 max-w-[700px]">{t('case_study.skills.desc')}</p>
@@ -488,33 +547,7 @@ export function CaseStudyPage() {
                 <CardContent className="p-6">
                   <p className="text-xs uppercase font-semibold text-teal-700 dark:text-teal-400 mb-4 tracking-wider">{t('case_study.synthetic.exampleLabel')}</p>
                   <pre tabIndex={0} className="text-sm font-mono leading-relaxed overflow-x-auto text-foreground">
-{`synthetic_user:
-  id: ops-coordinador
-  environment: web-backoffice
-
-  persona:
-    rol: "Coordinador de operaciones"
-    tech_savviness: media
-    contexto_emocional: >
-      Reactivo a solicitudes entrantes,
-      coordina bajo presión de tiempo
-    metas:
-      - "Atender solicitudes a tiempo"
-      - "Verificar documentación sin trabas"
-    frustraciones:
-      - "Solicitudes sin estado claro"
-      - "Flujos de verificación largos"
-      - "No saber qué falta para avanzar"
-
-  comportamiento:
-    lectura: escanea
-    paciencia: media
-    ante_error: reintenta_1_vez
-
-  foco: >
-    Claridad de flujo bajo presión:
-    estado, priorización, longitud
-    de los flujos.`}</pre>
+{isEn ? PERSONA_YAML.en : PERSONA_YAML.es}</pre>
                 </CardContent>
               </Card>
 

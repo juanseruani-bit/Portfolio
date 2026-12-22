@@ -8,8 +8,8 @@ import { GradientDivider, GlowOrb } from "@/components/decorative-elements"
 import { CaseSummary, type CaseSummaryContent } from "@/components/case-summary"
 import { CaseVideo } from "@/components/case-video"
 import { AnnotatedImage, BeforeFlowSketch, PivotSketch, type BeforeFlowContent, type Marker, type PivotSketchContent } from "@/components/case-visuals"
-import { DesignSystemArchitectureDiagram, DesignSystemGovernanceArtifacts, DesignSystemTokenSandbox } from "@/components/design-system-showcase"
-import { ArrowLeft, ArrowRight, Check, Lightbulb, Undo2 } from "lucide-react"
+import { DesignSystemArchitectureDiagram, DesignSystemGovernanceArtifacts, DesignSystemTokenSandbox, LIVE_CATALOG_URL, REFERENCE_REPO_URL } from "@/components/design-system-showcase"
+import { ArrowLeft, ArrowRight, Check, ExternalLink, Lightbulb, Undo2 } from "lucide-react"
 import { useTranslation } from "react-i18next"
 import { useDocumentTitle } from "@/lib/use-document-title"
 
@@ -54,7 +54,14 @@ interface ProductCase {
   related?: { label: string; text: string }
 }
 
-export type ProductCaseKey = "ai_usage" | "routes" | "design_system"
+export type ProductCaseKey = "ai_usage" | "routes" | "clinical_ai" | "design_system"
+
+const NEXT_CASE: Record<ProductCaseKey, { to: string; projectKey: string } | null> = {
+  routes: { to: "/proyectos/ia-clinica", projectKey: "clinical_ai" },
+  clinical_ai: { to: "/proyectos/consumo-ia", projectKey: "ai_usage" },
+  ai_usage: { to: "/proyectos/design-system", projectKey: "design_system" },
+  design_system: null,
+}
 
 /** Text-only decisions sit two per row; one left alone between full-width image cards spans both columns. */
 function decisionSpans(items: Decision[]) {
@@ -113,6 +120,31 @@ export function ProductCaseStudyPage({ caseKey }: { caseKey: ProductCaseKey }) {
             </span>
           </div>
         </m.div>
+
+        {caseKey === "design_system" && (
+          <m.div variants={fadeIn} className="flex flex-wrap gap-3 mt-6">
+            <a
+              href={LIVE_CATALOG_URL}
+              target="_blank"
+              rel="noreferrer"
+              className={cn(buttonVariants({ size: "sm", variant: "default" }), "gap-1.5")}
+            >
+              {t('product_cases.design_system.live_catalog_cta')}
+              <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+              <span className="sr-only"> {t('a11y.new_tab')}</span>
+            </a>
+            <a
+              href={REFERENCE_REPO_URL}
+              target="_blank"
+              rel="noreferrer"
+              className={cn(buttonVariants({ size: "sm", variant: "outline" }), "gap-1.5")}
+            >
+              {t('product_cases.design_system.repo_cta')}
+              <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+              <span className="sr-only"> {t('a11y.new_tab')}</span>
+            </a>
+          </m.div>
+        )}
 
         <m.div variants={fadeIn} className="mt-10">
           <CaseSummary summary={c.summary} />
@@ -374,21 +406,37 @@ export function ProductCaseStudyPage({ caseKey }: { caseKey: ProductCaseKey }) {
         </m.div>
       </m.section>
 
-      {/* ═══════════════ BUILT WITH THE HUB ═══════════════ */}
-      <m.section className="mb-12 max-w-[800px]" {...inView}>
+      {/* ═══════════════ RELATED / NEXT CASE ═══════════════ */}
+      <m.section className={cn("mb-12", NEXT_CASE[caseKey] ? "grid grid-cols-1 md:grid-cols-2 gap-6" : "max-w-[800px]")} {...inView}>
         <m.div variants={fadeIn}>
-          <Link to="/proyectos/discovery-hub" className="block group">
-            <Card className="glow-card border-border/50 group-hover:border-primary/40 transition-all duration-400">
-              <CardContent className="p-6 flex items-center justify-between gap-4">
+          <Link to="/proyectos/discovery-hub" className="block h-full group">
+            <Card className="h-full glow-card border-border/50 group-hover:border-primary/40 transition-all duration-400">
+              <CardContent className="p-6 h-full flex items-center justify-between gap-4">
                 <div>
                   <p className="text-xs font-mono uppercase tracking-wider text-primary mb-1">{c.related?.label ?? t('product_cases.common.built_with_label')}</p>
-                  <p className="text-muted-foreground">{c.related?.text ?? t('product_cases.common.built_with_text')}</p>
+                  <p className="text-sm text-muted-foreground leading-relaxed">{c.related?.text ?? t('product_cases.common.built_with_text')}</p>
                 </div>
                 <ArrowRight className="h-5 w-5 text-primary shrink-0 group-hover:translate-x-1 transition-transform" />
               </CardContent>
             </Card>
           </Link>
         </m.div>
+        {NEXT_CASE[caseKey] && (
+          <m.div variants={fadeIn}>
+            <Link to={NEXT_CASE[caseKey].to} className="block h-full group">
+              <Card className="h-full glow-card border-border/50 group-hover:border-primary/40 transition-all duration-400">
+                <CardContent className="p-6 h-full flex items-center justify-between gap-4">
+                  <div>
+                    <p className="text-xs font-mono uppercase tracking-wider text-primary mb-1">{t('product_cases.common.next_case_label')}</p>
+                    <p className="font-semibold text-foreground mb-1">{t(`home.projects.${NEXT_CASE[caseKey].projectKey}.title`)}</p>
+                    <p className="text-sm text-muted-foreground">{t(`home.projects.${NEXT_CASE[caseKey].projectKey}.outcome`)}</p>
+                  </div>
+                  <ArrowRight className="h-5 w-5 text-primary shrink-0 group-hover:translate-x-1 transition-transform" />
+                </CardContent>
+              </Card>
+            </Link>
+          </m.div>
+        )}
       </m.section>
 
       {/* ═══════════════ CTA ═══════════════ */}

@@ -10,6 +10,7 @@
       "fit_button": "¿Encajo con tu rol?",
       "photo_alt": "Foto de Juan Sebastián Ruani",
       "location": "Product Designer · Córdoba, Argentina",
+      "visual_bar": "discovery-hub / alertas",
       "visual_caption": "Prototipo en código de una bandeja de alertas y el reporte del usuario sintético con IA que la recorrió.",
       "visual_cta": "Ver el caso"
     },
@@ -37,12 +38,19 @@
         "button": "Ver caso de estudio",
         "outcome": "En producción · +32% visitas médicas · 4–5 h/día de agenda ahorradas"
       },
+      "clinical_ai": {
+        "title": "Historia clínica con IA revisable",
+        "badge": "Producto / IA · Mobile",
+        "description": "Rediseño mobile del registro clínico domiciliario con escriba ambiental y resumen pre-visita donde la IA propone, cita su fuente y el profesional decide qué se firma.",
+        "button": "Ver caso de estudio",
+        "outcome": "Prototipo validado con médicos y enfermeros · mejora sobre la app en producción"
+      },
       "design_system": {
         "title": "Design system multiplataforma",
         "badge": "Design System",
         "description": "Dos bibliotecas compartidas, web y mobile, para 8 frontends del producto. Las decisiones de diseño viven en código, con PRs, ADRs y releases versionados.",
         "button": "Ver caso de estudio",
-        "outcome": "En uso en 8 frontends · 3 bibliotecas mobile unificadas en 1"
+        "outcome": "En uso en 8 frontends · 3 bibliotecas mobile unificadas en 1 · catálogo público en vivo"
       }
     },
     "about": {
@@ -116,7 +124,7 @@
     "badges": [
       "DesignOps",
       "IA + diseño",
-      "2025"
+      "2025–2026"
     ],
     "title": "Discovery & Prototyping Hub",
     "subtitle": "De Figma a código vivo: una plataforma de prototipado que unifica diseño, IA y desarrollo para validar experiencias antes de escribir código productivo.",
@@ -168,7 +176,7 @@
         },
         {
           "title": "Revisión con personas",
-          "text": "Producto, el equipo y usuarios reales revisan cada prototipo funcionando. Cada cambio queda en la bitácora.",
+          "text": "Producto, operaciones y usuarios reales prueban cada prototipo funcionando. Su feedback define qué se ajusta o se descarta, y cada cambio queda en la bitácora.",
           "ai": false
         },
         {
@@ -262,7 +270,7 @@
     },
     "outcomes": {
       "title": "Lo que salió del Hub",
-      "desc": "Dos de los casos de este portfolio se prototiparon, validaron y entregaron con el Hub, y hoy están en producción. Sus componentes salen del design system.",
+      "desc": "Tres de los casos de este portfolio se prototiparon y validaron con el Hub (dos hoy en producción y uno validado con médicos y enfermeros). Sus componentes salen del design system.",
       "built_label": "Prototipado con el Hub",
       "base_label": "Componentes del Hub",
       "metrics_title": "En números",
@@ -475,6 +483,7 @@
       "status_label": "Estado:",
       "built_with_label": "Construido con el Discovery Hub",
       "built_with_text": "Prototipado, validado y entregado a desarrollo con el sistema de discovery que diseñé. Ver cómo funciona.",
+      "next_case_label": "Siguiente proyecto",
       "cta_text": "¿Te interesa saber más sobre este proyecto?",
       "cta_contact": "Conversemos",
       "cta_more": "Ver más proyectos",
@@ -690,9 +699,11 @@
       },
       "results": {
         "title": "Validación y resultado",
-        "desc": "El prototipo se validó contra datos sembrados, con un usuario sintético y con el equipo, antes de pasar a desarrollo.",
+        "desc": "El prototipo se validó en sesiones de prueba con usuarios reales de los dos lados del circuito —administradores de clientes y equipo interno de operaciones—, además de datos sembrados y un usuario sintético auditor.",
         "items": [
           "Hoy está en producción: la plataforma puede lanzar agentes de IA con su gasto medido y con un corte por organización disponible.",
+          "Sesiones de prueba con usuarios administrativos de financiadoras y prestadoras médicas para asegurar que entendieran la información y los modos de cuidar el uso de tokens entre funcionalidades y usuarios.",
+          "Sesiones con el equipo interno de operaciones que lleva el control de los clientes (prestadoras y financiadoras) para revisar tokens, habilitar nuevos límites y gestionar la facturación correspondiente.",
           "Una re-corrida completa de la guía de validación encontró 4 bugs, corregidos el mismo día. El más importante: el límite por usuario tomaba el período de análisis en vez del ciclo, y mostraba como bloqueados a usuarios que no lo estaban.",
           "Un usuario sintético con perfil de auditor recorrió la discovery: los números densos se entendían, y apareció un hallazgo de severidad media (las tarjetas de KPI eran clickeables pero no lo parecían)."
         ]
@@ -899,7 +910,7 @@
       },
       "pivots": {
         "title": "Cambios de rumbo",
-        "desc": "Lo que cambiamos después de revisar el prototipo con producto y con los coordinadores.",
+        "desc": "En sesiones de validación con los administradores encargados de las agendas entre pacientes y profesionales, revisamos cómo funcionaba el algoritmo, sus sugerencias y si la información daba soporte claro a decisiones humanas ante cualquier cambio. Estos fueron los ajustes principales:",
         "items": [
           {
             "before": "Fijar citas y después apretar \"Re-optimizar con mis fijaciones\" en una barra aparte",
@@ -974,18 +985,287 @@
         "impact": "+32% de visitas médicas en los 3 meses posteriores al lanzamiento, 4–5 h diarias ahorradas y menos atrasos."
       }
     },
+    "clinical_ai": {
+      "badges": [
+        "Producto",
+        "IA",
+        "Mobile · HealthTech",
+        "2026"
+      ],
+      "title": "Historia clínica con IA revisable",
+      "subtitle": "Cómo rediseñar el registro de visitas médicas a domicilio con IA sin caer en el sesgo de automatización: el borrador nunca es registro hasta que el profesional lo valida campo por campo.",
+      "role_val": "Product Designer, junto a un Business Analyst",
+      "company_val": "HealthTech (NDA)",
+      "duration_val": "Jul – Ago 2026",
+      "status_val": "Prototipo validado · mejora sobre producción",
+      "summary": {
+        "problem": "La app mobile en producción obligaba a cargar cada dato a mano en modales separados y a reconstruir el historial visita por visita; sumar IA sin control de confianza podía crear más corrección que ahorro.",
+        "solution": "Rediseño mobile de la historia clínica por rol y especialidad, con resumen IA pre-visita, escriba ambiental revisable campo por campo (con cita de fuente) y prescripción determinística fuera del borrador.",
+        "impact": "Prototipo navegable validado con médicos y enfermeros (incluyendo descartes por feedback directo) y una Iteración 2 enfocada en confianza calibrada, degradación en domicilio y trazabilidad en metadatos."
+      },
+      "cover": {
+        "src": "/images/cases/ia-clinica-review.webp",
+        "alt": "Encuentro clínico SOAP y panel de revisión del borrador IA: campos explícitos marcados por defecto, campos inferidos sin marcar con cita de origen y aviso de que las recetas quedan fuera del borrador",
+        "width": 2400,
+        "height": 1500,
+        "markers": [
+          {
+            "x": 84.6,
+            "y": 23.6,
+            "text": "Confianza binaria en vez de porcentajes: lo dicho en voz alta (IA · Explícito) arranca marcado con su cita literal."
+          },
+          {
+            "x": 49.3,
+            "y": 47.6,
+            "text": "Los campos inferidos (IA ~) arrancan sin marcar y traen cita de origen para evitar aprobar todo sin leer."
+          },
+          {
+            "x": 84.6,
+            "y": 69.6,
+            "text": "Si una sugerencia inferida no tiene fuente verificable, se resalta como \"Sin fuente · revisar\"."
+          },
+          {
+            "x": 49.3,
+            "y": 84.3,
+            "text": "Límite explícito: las recetas quedan fuera del borrador de IA y pasan siempre por prescripción aparte."
+          }
+        ]
+      },
+      "problem": {
+        "title": "El problema",
+        "intro": "En la app mobile en producción, toda la documentación de una visita domiciliaria pasaba por un único formulario manual y un historial plano:",
+        "items": [
+          "Carga manual repetitiva: el profesional abría un modal distinto para cada dato (signos vitales, medicación, glucosa, peso, insumos) y escribía la evolución en un único texto libre, sin distinguir primera visita de seguimiento ni rol clínico.",
+          "Contexto disperso antes de entrar: para saber qué pasó en visitas anteriores había que abrir un listado cronológico y desplegar tarjeta por tarjeta.",
+          "El riesgo oculto de «sumar IA»: el research sobre escribas clínicos mostró que, cuando fallan, el motivo es de UX. Si el profesional desconfía, escribe su propia nota «por si acaso» (doble trabajo); si corregir tarda demasiado, el ahorro desaparece; y si la IA vive en otra pantalla, no se usa."
+        ],
+        "sketch": {
+          "variant": "clinical",
+          "title": "Cómo se registraba una visita en producción",
+          "note": "Esquema del flujo previo en la app mobile.",
+          "screen": "Historial de visitas",
+          "field_a": "Visita #18 · Ver tarjeta",
+          "field_b": "Visita #17 · Ver tarjeta",
+          "confirm": "Evolución (texto libre)",
+          "warning": "Sin chequeo de interacciones ni asistencia",
+          "steps": [
+            "Abrir el listado cronológico y desplegar visitas pasadas una por una para buscar alergias y pendientes.",
+            "Cargar cada dato en modales separados (vitales, glucosa, peso, insumos) durante la visita.",
+            "Escribir toda la evolución en un único cuadro de texto libre, igual para médicos y enfermeros, sin chequeo al prescribir."
+          ]
+        }
+      },
+      "insight": {
+        "title": "El giro: la IA propone, el profesional firma",
+        "body": "En lugar de agregar un chat aparte o autocompletar la historia clínica en silencio, ubicamos la IA en los dos momentos de mayor carga —antes de entrar y durante la consulta— bajo una regla estricta: el borrador nunca es registro. Nada se guarda hasta que el profesional ve si cada campo fue dicho en consulta o inferido (con su cita de origen) y elige qué aplicar. Y lo de alto riesgo clínico, como recetar, queda fuera del borrador a propósito."
+      },
+      "flow": {
+        "title": "El recorrido de una visita",
+        "desc": "Asistencia integrada en la app mobile, con supervisión humana explícita de punta a punta.",
+        "steps": [
+          {
+            "actor": "Antes de entrar · Profesional",
+            "text": "Abre la ficha del paciente y ve el resumen IA pre-visita: síntesis y hasta 6 alertas ordenadas por severidad (alergias graves, vitales alterados, polifarmacia y pendientes), con aviso de verificar datos críticos con la fuente."
+          },
+          {
+            "actor": "Durante la consulta · Profesional + IA",
+            "text": "Activa la barra opcional de escriba ambiental dentro del encuentro (funciona igual en admisión y en seguimiento SOAP) y conversa con el paciente sin cambiar de pantalla."
+          },
+          {
+            "actor": "Al terminar · Profesional",
+            "text": "Abre el panel de revisión del borrador, con campos agrupados por sección, nivel de confianza y cita de origen. Acepta o descarta por campo y aplica solo lo validado a los campos editables."
+          },
+          {
+            "actor": "Al prescribir · Reglas + Profesional",
+            "text": "Las recetas se cargan en un flujo explícito fuera del borrador de IA. Un chequeo determinístico cruza alergias, interacciones y duplicaciones; ante una contraindicación exige confirmación trazable (override) sin bloquear la autonomía médica."
+          },
+          {
+            "actor": "Al firmar · Profesional",
+            "text": "Revisa el resumen final con la marca de procedencia en metadatos y la auditoría de indicaciones confirmadas pese a contraindicación, y firma (el encuentro pasa a solo lectura)."
+          }
+        ]
+      },
+      "gallery": {
+        "title": "Flujos en la app mobile (Iteración 2)",
+        "desc": "Capturas y grabaciones de una demo mobile reconstruida con datos ficticios (\"Clínica Aurora\") que muestra el diseño validado más las mejoras de la segunda iteración.",
+        "items": [
+          {
+            "src": "/videos/cases/ia-clinica-scribe-flow-poster.webp",
+            "video": "/videos/cases/ia-clinica-scribe-flow.mp4",
+            "width": 1440,
+            "height": 900,
+            "caption": "Escriba ambiental y revisión calibrada: activar escucha, procesar, validar dos campos inferidos con cita, descartar el que no tiene fuente y aplicar al encuentro editable con marca de procedencia."
+          },
+          {
+            "src": "/videos/cases/ia-clinica-edge-cases-poster.webp",
+            "video": "/videos/cases/ia-clinica-edge-cases.mp4",
+            "width": 1440,
+            "height": 900,
+            "caption": "Estados de degradación en domicilio (Iteración 2): con audio ruidoso se entrega un borrador parcial sin inventar relleno; sin conexión el audio queda en cola local sin bloquear la carga manual ni pisar lo escrito a mano."
+          },
+          {
+            "src": "/images/cases/ia-clinica-briefing-cds.webp",
+            "width": 2400,
+            "height": 1500,
+            "caption": "Izquierda: resumen IA pre-visita priorizado por severidad. Derecha: chequeo determinístico al prescribir (contraindicación AINE + Clopidogrel con override trazable) y auditoría previa a la firma con metadatos de procedencia."
+          }
+        ]
+      },
+      "decisions": {
+        "title": "Decisiones clave",
+        "desc": "Cada decisión calibra confianza, velocidad de lectura en pantalla chica y seguridad clínica.",
+        "items": [
+          {
+            "title": "Dos niveles de confianza con cita, nunca un porcentaje",
+            "body": "Un \"87% de confianza\" no le dice al profesional qué tiene que revisar. Separar lo explícito (dicho en voz alta, como vitales o escalas) de lo inferido (deducido del relato o del perfil, acompañado de su cita y sin marcar por defecto) permite verificar en segundos sin releer toda la nota.",
+            "image": {
+              "src": "/images/cases/crops/ia-clinica-confidence.webp",
+              "width": 2400,
+              "height": 482,
+              "alt": "Comparación entre un campo explícito pre-seleccionado con cita literal y un campo inferido sin marcar con cita de origen."
+            }
+          },
+          {
+            "title": "Fricción proporcional al riesgo: las recetas quedan fuera de la IA",
+            "body": "El escriba puede proponer signos vitales y escalas (Barthel, Braden, Downton, Zarit) cuando se dicen en voz alta, pero recetar queda fuera a propósito. Prescribir pasa por un motor determinístico de alergias e interacciones: ante una contraindicación exige confirmación explícita y deja constancia en el resumen de firma.",
+            "image": {
+              "src": "/images/cases/crops/ia-clinica-override.webp",
+              "width": 2400,
+              "height": 422,
+              "alt": "Banner rojo de contraindicación AINE + Clopidogrel con confirmación obligatoria y bloque de auditoría previo a la firma."
+            }
+          },
+          {
+            "title": "El borrador entra por los mismos campos editables",
+            "body": "Lo aceptado se escribe sobre los formularios de cada método clínico (admisión, SOAP, enfermería, terapia) sin crear un flujo paralelo. El profesional mantiene control total para corregir antes de firmar."
+          },
+          {
+            "title": "Rol × especialidad y primera visita separada del seguimiento",
+            "body": "El rol define el método clínico (SOAP para medicina, hoja de flujo para enfermería, DAP para terapia) y la especialidad modula campos y reordena diagnósticos CIE-10 sin ocultar comorbilidades."
+          },
+          {
+            "title": "Un solo lenguaje de severidad en toda la app",
+            "body": "Un átomo compartido de severidad (alto, moderado, informativo) alinea el resumen pre-visita, las alertas de prescripción y la auditoría de firma, evitando que un color signifique cosas distintas según la pantalla."
+          },
+          {
+            "title": "Catálogo por momento de uso, no por modelo técnico",
+            "body": "Nombrar las herramientas según cuándo se usan («resumen pre-visita», «escriba ambiental») y no por el modelo subyacente alinea la experiencia clínica con el control de consumo por organización."
+          }
+        ]
+      },
+      "pivots": {
+        "title": "Cambios de rumbo",
+        "desc": "Ajustes tras validar la v1 con médicos y enfermeros y al diseñar la Iteración 2 enfocada en confianza calibrada y fallas en domicilio.",
+        "items": [
+          {
+            "before": "Mini-gráficos (sparklines) de signos vitales inline dentro del formulario SOAP durante la visita",
+            "after": "Formulario de captura limpio; las tendencias históricas quedan fuera de la carga activa",
+            "why": "En las pruebas con médicos y enfermeros confirmaron que durante la visita agregaban ruido visual sin aportar suficiente valor; se descartaron del prototipo.",
+            "sketch": {
+              "id": "clinical-vitals",
+              "before": {
+                "vital_a": "TA + sparkline",
+                "vital_b": "FC + sparkline",
+                "noise": "Ruido visual durante la carga"
+              },
+              "after": {
+                "vital_a": "TA",
+                "vital_b": "FC",
+                "clean": "Captura rápida y limpia en mobile"
+              }
+            }
+          },
+          {
+            "before": "Paso de conciliación farmacéutica compleja en la admisión (5 tipos de discrepancia)",
+            "after": "Medicación basal en lectura + recetas nuevas con el mismo modal y chequeo de seguridad",
+            "why": "El primer diseño asumía un trabajo de farmacéutico clínico con el alta en mano que no coincidía con la práctica real en domicilio."
+          },
+          {
+            "before": "Al abrir el panel de revisión (v1), el 100% de los campos llegaban tildados por defecto",
+            "after": "Solo los campos explícitos arrancan tildados; los inferidos arrancan sin marcar y exigen cita (Iteración 2)",
+            "why": "Pre-marcar campos inferidos induce sesgo de automatización (aprobar sin leer) y contradice la promesa de revisión campo por campo.",
+            "sketch": {
+              "id": "clinical-defaults",
+              "before": {
+                "explicit": "IA · Explícito (tildado)",
+                "inferred": "IA ~ · Inferido (tildado)"
+              },
+              "after": {
+                "explicit": "IA · Explícito (tildado)",
+                "inferred": "IA ~ · Inferido (sin marcar)",
+                "quote": "Cita obligatoria de origen"
+              }
+            }
+          },
+          {
+            "before": "Solo flujo feliz y sin rastro de asistencia de IA al aplicar el borrador (v1)",
+            "after": "Estados de audio insuficiente y sin conexión, más sello «Asistido por IA» en metadatos (Iteración 2)",
+            "why": "En domicilio la señal y el audio fallan, y los textos clínicos se editan y borran salvedades escritas: la trazabilidad tiene que vivir en metadatos, no en el texto editable.",
+            "sketch": {
+              "id": "clinical-degraded",
+              "before": {
+                "audio": "Audio perfecto",
+                "draft": "Borrador completo"
+              },
+              "after": {
+                "partial": "Borrador parcial",
+                "offline": "Cola sin conexión",
+                "metadata": "Metadato: Asistido por IA"
+              }
+            }
+          }
+        ]
+      },
+      "results": {
+        "title": "Validación y métricas definidas",
+        "desc": "Este caso es un prototipo funcional validado en pruebas con usuarios como propuesta de mejora sobre la app en producción; aún no cuenta con métricas de uso en producción.",
+        "items": [
+          "Validado en sesiones con médicos y enfermeros: confirmaron la separación entre admisión y seguimiento, el patrón de revisión campo por campo y permitieron descartar a tiempo elementos de ruido como las tendencias inline de vitales.",
+          "Decisiones alineadas con evidencia sobre adopción de escribas clínicos y con requisitos de supervisión humana y anulabilidad para software clínico de alto riesgo (AI Act / MDR).",
+          "Métricas definidas para evaluar el futuro lanzamiento: carga de edición post-aceptación (aceptar y reescribir es un falso éxito), tasa de aceptación/descarte separada por confianza explícita vs. inferida, uso sostenido tras las primeras visitas y frecuencia de overrides trazables en prescripción."
+        ]
+      },
+      "learnings": {
+        "title": "Aprendizajes",
+        "items": [
+          {
+            "title": "En IA clínica, la desconfianza cuesta el doble.",
+            "body": "Si verificar de dónde salió una sugerencia lleva más esfuerzo que escribirla a mano, el profesional termina redactando su propia nota de respaldo."
+          },
+          {
+            "title": "Los valores por defecto deciden si hay supervisión real.",
+            "body": "Un panel que pre-marca inferencias enseña a tocar «Aplicar» sin leer. Dejar lo inferido sin marcar convierte la revisión en un hábito real."
+          },
+          {
+            "title": "Diseñar con IA también es decidir dónde NO ponerla.",
+            "body": "Dejar las prescripciones fuera del borrador generativo y respaldarlas con reglas determinísticas y confirmación trazable protege al paciente y al profesional."
+          },
+          {
+            "title": "La trazabilidad no puede depender del texto editable.",
+            "body": "Los clínicos editan la evolución y borran frases de cautela; el rastro de asistencia de IA pertenece a los metadatos del registro firmado."
+          }
+        ]
+      },
+      "related": {
+        "label": "Prototipado con el Discovery Hub",
+        "text": "Construido sobre el hub de prototipado en React Native y alineado por catálogo de agentes con Control de gasto en IA. Ver cómo funciona el Hub."
+      }
+    },
     "design_system": {
       "badges": [
         "Design System",
         "Tokens",
-        "Web + Mobile"
+        "Web + Mobile",
+        "2025–2026"
       ],
       "title": "Un design system que vive en código",
       "subtitle": "Dos bibliotecas compartidas, una web y una mobile, que usan 8 frontends del producto. Cada decisión queda registrada en un solo lugar.",
-      "role_val": "Product Designer: definición de tokens, liderazgo de la migración y trabajo junto a desarrollo",
+      "role_val": "Product Designer: definición de tokens, ejecución de la migración y trabajo junto a desarrollo",
       "company_val": "HealthTech (NDA)",
       "duration_val": "Migración en 3–4 semanas",
       "status_val": "En uso en 8 frontends",
+      "live_catalog_cta": "Explorar catálogo en vivo",
+      "repo_cta": "Ver código en GitHub",
       "summary": {
         "problem": "Cada frontend resolvía la interfaz por su cuenta: tres bibliotecas mobile distintas, colores escritos a mano y un Figma que ya no coincidía con producción.",
         "solution": "Dos bibliotecas compartidas, una por plataforma, construidas sobre tokens semánticos y gobernadas con PRs, ADRs y releases versionados.",
@@ -1090,23 +1370,18 @@
         ]
       },
       "pivots": {
-        "title": "Antes y después",
-        "desc": "Los cambios de fondo que dejó el sistema.",
+        "title": "Cambios de rumbo",
+        "desc": "Lo que tuvimos que ajustar durante la migración y al llevar los componentes a pantallas reales.",
         "items": [
           {
-            "before": "Tres bibliotecas mobile, una por app, con componentes duplicados",
-            "after": "Una sola biblioteca mobile compartida por las 3 apps",
-            "why": "Un componente se diseña, se arregla y se mejora una vez."
+            "before": "Confiar en la IA para migrar cada frontend de forma casi automática",
+            "after": "Usar la IA para mapa de impacto y comparativas, con revisión manual pantalla por pantalla",
+            "why": "No podíamos delegar la migración completa: cada pantalla se revisó junto a QA para detectar errores visuales o bugs antes de que cada frontend adoptara la nueva versión."
           },
           {
-            "before": "Colores escritos a mano en cada componente",
-            "after": "Tokens semánticos con valor claro y oscuro",
-            "why": "El tema oscuro salió de los tokens, y un cambio de marca quedaría reducido a cambiar los primitivos."
-          },
-          {
-            "before": "Figma como referencia, separándose de producción",
-            "after": "El código como única fuente: Figma se usó para migrar y quedó deprecado",
-            "why": "El diseño y lo que ve el usuario pasaron a ser la misma cosa."
+            "before": "Migrar los componentes base tal como estaban definidos al inicio",
+            "after": "Corregir componentes existentes y sumar nuevas variantes para alta densidad de datos",
+            "why": "Al llevar la biblioteca a pantallas con gran cantidad de información aparecieron casos donde los componentes originales no escalaban bien y hubo que ajustarlos."
           }
         ]
       },
